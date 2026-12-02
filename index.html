@@ -1,1873 +1,2336 @@
-<!doctype html>
-<html lang="de">
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11100f">
-<title>Food-Pairing-Guide | onlyscheli</title><style>
-:root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#11100f;color:#fff8e9}
-body{min-height:100svh;display:grid;place-items:center;padding:10px;background:radial-gradient(ellipse at 50% -15%,#564022 0%,#201a15 40%,#11100f 80%)}
-main{width:min(100%,460px);border:1px solid #65503980;border-radius:24px;padding:clamp(16px,2.6vh,25px);background:#211c19e8;box-shadow:0 16px 60px #0007}
-header{text-align:center;margin-bottom:clamp(16px,3vh,25px)}
-h1{font-size:clamp(27px,4.3vh,37px);margin:0;line-height:1.2;letter-spacing:-.035em;color:#f5d7a0}
-label{display:block;font-weight:750;font-size:clamp(16px,2.2vh,18px);color:#f5d7a0;margin:0 0 8px}
-.field{margin-bottom:clamp(14px,2.5vh,22px)}
-select{width:100%;min-height:52px;height:clamp(52px,7vh,62px);border:1px solid #756044;background:#302820;color:#fff7e8;border-radius:12px;padding:0 40px 0 14px;font-size:clamp(16px,2.3vh,19px);outline:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23e4b76a' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
-select:focus{border-color:#f1c36e;box-shadow:0 0 0 2px #d4a75433}
-option{background:#302820}
-.result{min-height:clamp(160px,25vh,230px);background:linear-gradient(145deg,#382a1b,#29231d);border:1px solid #836237;border-radius:17px;padding:clamp(15px,2.7vh,22px);display:flex;flex-direction:column;justify-content:center;gap:clamp(9px,1.5vh,14px)}
-.kicker{font-size:clamp(13px,1.8vh,15px);line-height:1.35;color:#efc67d;font-weight:750}
-.dish{font-size:clamp(21px,3.1vh,27px);line-height:1.25;font-weight:800;letter-spacing:-.02em;margin:0;overflow-wrap:anywhere}
-.match{font-size:clamp(16px,2.15vh,18px);line-height:1.48;color:#e9d9c5;margin:0;overflow-wrap:anywhere}
-.placeholder{color:#d9c8b3;text-align:center;font-size:17px;line-height:1.5}
-button{display:block;width:100%;min-height:50px;margin:clamp(15px,2.4vh,21px) auto 0;border:1px solid #b78b4f;border-radius:12px;background:#49341f;color:#ffe0a4;font-weight:750;padding:12px 16px;cursor:pointer;font-size:16px}
-button:hover,button:focus-visible{background:#624528;color:#fff}
-.home{display:block;text-align:center;margin-top:clamp(13px,2vh,18px);padding:8px 0;color:#dfbd85;font-size:15px;text-decoration:none}
-.home:hover,.home:focus-visible{text-decoration:underline;color:#fff}
-@media(max-height:690px){body{padding:6px}main{padding:13px;border-radius:17px}header{margin-bottom:11px}h1{font-size:27px}.field{margin-bottom:10px}label{margin-bottom:5px;font-size:15px}select{height:45px;min-height:45px;font-size:16px}.result{min-height:115px;padding:12px;gap:6px}.kicker{font-size:12px}.dish{font-size:19px}.match{font-size:14px;line-height:1.35}button{min-height:43px;margin-top:10px;padding:8px;font-size:15px}.home{margin-top:5px;padding:5px;font-size:13px}}
-@media(max-width:340px){main{padding:12px}h1{font-size:26px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Food-Pairing-Guide | onlyscheli.com</title>
+
+  <script>
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem("onlyscheli-theme") === "dark"
+          ? "dark" : "light";
+    } catch (e) {}
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #ffffff;
+      --text: #000000;
+      --muted: #666666;
+      --border: #cccccc;
+      --hover: #f2f2f2;
+      --button: #000000;
+      --button-text: #ffffff;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #000000;
+      --text: #ffffff;
+      --muted: #aaaaaa;
+      --border: #444444;
+      --hover: #191919;
+      --button: #ffffff;
+      --button-text: #000000;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button, a, input, select {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    main {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .theme-toggle {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 10px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .theme-toggle:hover {
+      background: var(--hover);
+    }
+
+    .theme-toggle svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .sun-icon {
+      display: none;
+    }
+
+    html[data-theme="dark"] .sun-icon {
+      display: block;
+    }
+
+    html[data-theme="dark"] .moon-icon {
+      display: none;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    h1 {
+      font-size: clamp(27px, 5vw, 40px);
+      line-height: 1.2;
+      letter-spacing: -1.3px;
+      font-weight: 750;
+      margin: 0 0 12px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .field {
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 650;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    label svg {
+      width: 21px;
+      height: 21px;
+      flex-shrink: 0;
+    }
+
+    input, select {
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 15px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+    }
+
+    input::placeholder {
+      color: var(--muted);
+      opacity: 1;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--text);
+      box-shadow: 0 0 0 1px var(--text);
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 4px;
+    }
+
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      padding-right: 44px;
+      background-repeat: no-repeat;
+      background-position: right 15px center;
+      background-size: 17px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    }
+
+    html[data-theme="dark"] select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    }
+
+    select option {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .search-wrapper {
+      position: relative;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 16px;
+      width: 20px;
+      height: 20px;
+      pointer-events: none;
+    }
+
+    #bierSuche {
+      padding-left: 44px;
+      padding-right: 42px;
+    }
+
+    .dropdown-toggle {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 42px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .dropdown-toggle svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .suggestions {
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 0;
+      right: 0;
+      z-index: 20;
+      max-height: 290px;
+      overflow-y: auto;
+      padding: 5px;
+      margin: 0;
+      list-style: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      scrollbar-color: var(--muted) var(--bg);
+    }
+
+    .suggestions[hidden] {
+      display: none;
+    }
+
+    .suggestion {
+      padding: 10px 12px;
+      border-radius: 5px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .suggestion:hover,
+    .suggestion.active,
+    .suggestion[aria-selected="true"] {
+      background: var(--hover);
+    }
+
+    .no-results {
+      padding: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .result {
+      min-height: 130px;
+      padding: 25px;
+      margin-top: 30px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      overflow-wrap: anywhere;
+    }
+
+    .placeholder {
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+      margin: 12px 0;
+    }
+
+    .result-beer {
+      margin: 0 0 4px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .result-category {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 16px;
+    }
+
+    .dish-title {
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.35;
+      margin: 0 0 20px;
+    }
+
+    .match-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .match-title svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .match-text {
+      font-size: 15px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .reset {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      min-height: 49px;
+      margin-top: 22px;
+      padding: 12px 20px;
+      background: var(--button);
+      color: var(--button-text);
+      border: 1px solid var(--button);
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .reset:hover {
+      opacity: 0.8;
+    }
+
+    .reset svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 34px;
+      padding-bottom: 24px;
+    }
+
+    .backlink {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      color: var(--text);
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .backlink:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .backlink svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    ::selection {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 16px 20px;
+      }
+
+      header {
+        margin-bottom: 30px;
+      }
+
+      .toolbar {
+        margin-bottom: 14px;
+      }
+
+      .result {
+        padding: 20px;
+      }
+
+      .dish-title {
+        font-size: 21px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 <main>
-<header>
-<h1>Food-Pairing-Guide</h1>
-</header>
-<div class="field">
-<label for="bier">🍺 Bierstil</label>
-<select id="bier">
-<option value="">Bierstil auswählen …</option>
-</select>
-</div>
-<div class="field">
-<label for="kategorie">🍽️ Kategorie</label>
-<select id="kategorie">
-<option value="">Kategorie auswählen …</option>
-<option value="0">🥩 Fleischgerichte</option>
-<option value="1">🐟 Fisch & Meeresfrüchte</option>
-<option value="2">🥬 Vegetarische Gerichte</option>
-</select>
-</div>
-<section class="result" id="ergebnis" aria-live="polite">
-<div class="placeholder">Wähle einen Bierstil und eine Kategorie, um dein perfektes Pairing zu entdecken. ✨</div>
-</section>
-<button id="reset" type="button">↺ Auswahl zurücksetzen</button>
-<a class="home" href="https://onlyscheli.com/" aria-label="Zurück zur Startseite onlyscheli.com">← Zurück zu onlyscheli.com</a>
-</main><script>
 
-const daten=[
-  {
-    "beer": "Lager",
-    "pairings": [
-      [
-        "Wiener Schnitzel vom Kalb",
-        "Kohlensäure und leichte Herbe schneiden perfekt durch das Fett der Panade."
-      ],
-      [
-        "Gebackenes Rotbarschfilet mit Kartoffelsalat",
-        "Die knackige Frische und Kohlensäure schneiden mühelos durch das Fett der Panade."
-      ],
-      [
-        "Kässpätzle mit Röstzwiebeln",
-        "Das schlanke Lager balanciert die Schwere des geschmolzenen Käses."
-      ]
-    ]
-  },
-  {
-    "beer": "Chinese Lager",
-    "pairings": [
-      [
-        "Schweinefleisch süß-sauer",
-        "Schlanke Struktur und Reis-Anteil puffern die intensive Süße und Säure ab."
-      ],
-      [
-        "Gedämpfter Wolfsbarsch mit Ingwer und Frühlingszwiebeln",
-        "Die extrem saubere Struktur überdeckt das feine Fischaroma nicht."
-      ],
-      [
-        "Gebratene Tofuwürfel im Wok",
-        "Drängt sich nicht vor und lässt Nuancen von Sojasauce den Vortritt."
-      ]
-    ]
-  },
-  {
-    "beer": "American Lager",
-    "pairings": [
-      [
-        "Klassischer Cheeseburger",
-        "Die spritzige Kohlensäure schneidet mühelos durch Käse und fettiges Rindfleisch."
-      ],
-      [
-        "Frittierte Tintenfischringe mit Aioli",
-        "Hohe Karbonisierung erfrischt den Gaumen nach jedem frittierten Bissen."
-      ],
-      [
-        "Mac and Cheese",
-        "Cremige, schwere Käsesauce verlangt nach einem hochgradig spritzigen Gegenspieler."
-      ]
-    ]
-  },
-  {
-    "beer": "American Light Lager",
-    "pairings": [
-      [
-        "Putenbruststreifen auf Caesar Salad",
-        "Dezenter Geschmack passt hervorragend zu magerem Geflügel und frischem Salat."
-      ],
-      [
-        "Gegrillte Garnelenspieße mit Zitrone",
-        "Sehr leichter Körper beschwert nicht und lässt den frischen Meeresgeschmack glänzen."
-      ],
-      [
-        "Gemüse-Fajitas mit Sauerrahm",
-        "Wirkt kühlend bei Tex-Mex-Gewürzen und beschwert den Magen nicht zusätzlich."
-      ]
-    ]
-  },
-  {
-    "beer": "International Lager",
-    "pairings": [
-      [
-        "Gegrilltes Schweinekotelett",
-        "Die universelle Malzsüße greift die Röststoffe des gegrillten Fleisches auf."
-      ],
-      [
-        "Gegrillter Lachs mit Kräuterbutter",
-        "Ausgewogene Balance aus Malz und mildem Hopfen begleitet den fetten Fisch perfekt."
-      ],
-      [
-        "Margherita Pizza",
-        "Geschmolzener Mozzarella und Tomatensauce harmonieren perfekt mit unaufdringlichem Profil."
-      ]
-    ]
-  },
-  {
-    "beer": "Mexican Lager",
-    "pairings": [
-      [
-        "Tacos al Pastor",
-        "Knackige Frische schneidet durch fettes Schweinefleisch und matcht Koriander."
-      ],
-      [
-        "Ceviche vom Kabeljau mit Limette und Koriander",
-        "Die spritzige Frische des Bieres spiegelt die Säure der Limetten-Marinade ideal."
-      ],
-      [
-        "Schwarze-Bohnen-Burrito mit Guacamole",
-        "Cremige Avocado und dichte Bohnen finden in hoher Karbonisierung ein Gegenstück."
-      ]
-    ]
-  },
-  {
-    "beer": "Dry Lager",
-    "pairings": [
-      [
-        "Japanisches Tonkatsu",
-        "Der extrem niedrige Restzucker sorgt dafür, dass die Frittierkruste sofort neutralisiert wird."
-      ],
-      [
-        "Sashimi-Platte vom Thunfisch und Lachs",
-        "Der knochentrockene Abgang reinigt den Gaumen zwischen den rohen Fischstücken."
-      ],
-      [
-        "Vegetarisches Sushi",
-        "Trockenheit beißt sich nicht mit gesäuertem Reis und reinigt den Gaumen."
-      ]
-    ]
-  },
-  {
-    "beer": "Czech Pilsner",
-    "pairings": [
-      [
-        "Pilsner Saftgulasch vom Rind",
-        "Ausgeprägte Malzsüße und weiche Bittere fangen die schwere Paprikasauce genial auf."
-      ],
-      [
-        "Gebratener Karpfen nach böhmischer Art",
-        "Malzkörper und feine Saazer-Hopfenbittere balancieren den kräftigen Süßwasserfisch."
-      ],
-      [
-        "Frittierter tschechischer Käse",
-        "Die bittere Hopfennote kämpft gegen den massiven, flüssigen Käsekern an."
-      ]
-    ]
-  },
-  {
-    "beer": "Deutsches Pilsner",
-    "pairings": [
-      [
-        "Gebratene Koteletts mit Kräuterbutter",
-        "Knackige, trockene Hopfenbittere schneidet messerscharf durch reichhaltiges Fett."
-      ],
-      [
-        "Nordseekrabben auf Schwarzbrot mit Rührei",
-        "Die trockene Hopfenbittere hebt die feine Süße der Krabben hervor."
-      ],
-      [
-        "Spargel mit Sauce Hollandaise",
-        "Feine Bittere des Pilsner Hopfens kontrastiert elegant die extreme Cremigkeit."
-      ]
-    ]
-  },
-  {
-    "beer": "Österreichisches Märzen",
-    "pairings": [
-      [
-        "Wiener Saftgulasch",
-        "Vollmundigkeit und feine Karamellmalztöne halten der dichten Zwiebelsauce stand."
-      ],
-      [
-        "Gebratenes Saiblingsfilet mit Petersilienkartoffeln",
-        "Die weiche Malzsüße umschmeichelt das zarte und leicht nussige Fleisch des Saiblings."
-      ],
-      [
-        "Eiernockerl mit grünem Salat",
-        "Das süffige Märzen unterstützt feine Röstnoten, ohne den Salat zu erschlagen."
-      ]
-    ]
-  },
-  {
-    "beer": "Münchner Helles",
-    "pairings": [
-      [
-        "Münchner Weißwürste mit süßem Senf",
-        "Klassisches Pairing: Sanfte Malzsüße schmiegt sich an Senf und feines Kalbfleisch."
-      ],
-      [
-        "Steckerlfisch (gegrillte Makrele)",
-        "Die sanfte Malzbasis fängt die rauchigen Grillaromen und das Fischfett harmonisch auf."
-      ],
-      [
-        "Obazda mit frischer Brezel",
-        "Die cremige Käse-Paprika-Mischung verlangt nach dem weichen, malzbetonnten Körper."
-      ]
-    ]
-  },
-  {
-    "beer": "Craft Lager",
-    "pairings": [
-      [
-        "Pulled Pork Sandwich",
-        "Kaltgehopfte, fruchtige Hopfenaromen fangen die Süße und Rauchigkeit der Barbecue-Sauce auf."
-      ],
-      [
-        "Fisch-Tacos mit Mango-Salsa",
-        "Fruchtige Hopfennoten verbinden sich nahtlos mit der süß-scharfen Salsa."
-      ],
-      [
-        "Gegrillter Halloumi-Burger",
-        "Bringt genug Körper und feine Fruchtnoten mit, um salzigem Quietschkäse Paroli zu bieten."
-      ]
-    ]
-  },
-  {
-    "beer": "Alkoholfreies Lager",
-    "pairings": [
-      [
-        "Puten-Geschnetzeltes mit Pilzrahm",
-        "Leicht süßliche, getreidige Note passt wunderbar zu milden, cremigen Rahmsaucen."
-      ],
-      [
-        "Pochiertes Kabeljaufilet in Senfsauce",
-        "Die feine Getreidesüße puffert die Schärfe des Senfs perfekt ab."
-      ],
-      [
-        "Gemischter Salat mit Feta und Oliven",
-        "Salziger Feta profitiert von der feinen Restsüße des alkoholfreien Malzkörpers."
-      ]
-    ]
-  },
-  {
-    "beer": "India Pale Ale",
-    "pairings": [
-      [
-        "Indisches Chicken Tikka Masala",
-        "Massive Hopfenbittere verstärkt Gewürze, tropische Aromen harmonieren mit Exotik."
-      ],
-      [
-        "Gegrillte Riesengarnelen mit Chili-Knoblauch-Öl",
-        "Zitrus- und Tropennoten des Hopfens matchen die scharfe Knoblauch-Marinade perfekt."
-      ],
-      [
-        "Scharfes thailändisches Gemüse-Curry",
-        "Fettige Kokosmilch dämpft Bittere, Hopfen wirkt fruchtig wie ein Chutney."
-      ]
-    ]
-  },
-  {
-    "beer": "American Pale Ale",
-    "pairings": [
-      [
-        "Klassische Sloppy Joes",
-        "Richtige Balance aus malzigem Fundament und zitrusartigem Hopfen für würziges Hackfleisch."
-      ],
-      [
-        "Gegrillter Schwertfisch mit Zitronen-Kräuter-Kruste",
-        "Kräftiges Fischfleisch trifft auf eine ausgewogene Mischung aus Malz und Zitrushopfen."
-      ],
-      [
-        "Chili sin Carne mit Süßkartoffeln",
-        "Die leichte Süße der Süßkartoffel wird durch spritzige Zitrusnoten belebt."
-      ]
-    ]
-  },
-  {
-    "beer": "Weizenbier",
-    "pairings": [
-      [
-        "Bayerischer Schweinsbraten mit Kruste",
-        "Die spritzige Kohlensäure und Hefe lockern das schwere, fettige Gericht ideal auf."
-      ],
-      [
-        "Matjesfilet Hausfrauenart mit Apfel-Zwiebel-Sahne",
-        "Die hohe Kohlensäure und weiche Hefestruktur mildern die cremige Sahnesauce ab."
-      ],
-      [
-        "Semmelknödel mit Waldpilzrahmsauce",
-        "Die cremige Weizenbierteig-Struktur umarmt die dichte Sahnesauce perfekt."
-      ]
-    ]
-  },
-  {
-    "beer": "Witbier",
-    "pairings": [
-      [
-        "Geflügel-Saté mit Erdnusssauce",
-        "Koriander- und Orangenschalennoten im Bier matchen großartig mit asiatischen Gewürzen."
-      ],
-      [
-        "Miesmuscheln in Weißweinsud (Moules Marinières)",
-        "Koriander- und Zitrusnoten im Bier ergänzen den aromatischen Muschelsud perfekt."
-      ],
-      [
-        "Ziegenkäsesalat mit Honigdressing",
-        "Die milde Säure des Weizens bricht die Fettigkeit des Ziegenkäses auf."
-      ]
-    ]
-  },
-  {
-    "beer": "Wiener Lager",
-    "pairings": [
-      [
-        "Rinderschmorbraten",
-        "Der mittlere Körper und die Bernsteinsüße tragen die dichte Bratensauce."
-      ],
-      [
-        "Gegrilltes Thunfischsteak mit Sesamkruste",
-        "Die feinen Röstmalznoten greifen den gerösteten Sesam und das fleischige Fischaroma auf."
-      ],
-      [
-        "Pilz-Risotto",
-        "Die feine Kernigkeit des Wiener Malzes harmoniert super mit erdigem Umami."
-      ]
-    ]
-  },
-  {
-    "beer": "Czech Dark Lager",
-    "pairings": [
-      [
-        "Böhmisches Hirschgulasch",
-        "Die dezente Röstnote und Karamellsüße balancieren kräftiges Wildbret meisterhaft."
-      ],
-      [
-        "Gebratene Forelle Müllerin Art mit Mandelbutter",
-        "Nussige Röstaromen des dunklen Malzes verschmelzen wunderbar mit der braunen Mandelbutter."
-      ],
-      [
-        "Gebackene Champignons mit Remoulade",
-        "Dunkles Malz setzt einen tollen Kontrast zur fettig-würzigen Panade."
-      ]
-    ]
-  },
-  {
-    "beer": "Export",
-    "pairings": [
-      [
-        "Warmes Geselchtes mit Sauerkraut und Püree",
-        "Kräftiger als normales Lager, hält der salzigen Würze vom Geselchten stand."
-      ],
-      [
-        "Brathering mit Bratkartoffeln",
-        "Der kernige Malzkörper fängt die würzige Essigmarinade und die Röstaromen auf."
-      ],
-      [
-        "Linsen-Eintopf mit Kartoffeln",
-        "Die dichte Suppenstruktur verlangt nach der kernigen Vollmundigkeit eines Exports."
-      ]
-    ]
-  },
-  {
-    "beer": "American Wheat Beer",
-    "pairings": [
-      [
-        "Hähnchen-Fajitas",
-        "Sauberes, weniger bananiges Weizenprofil lässt Limette und Gewürze glänzen."
-      ],
-      [
-        "Baja Fish Tacos mit Limettencreme",
-        "Frische Zitrusnoten und lebendige Kohlensäure beleben den knusprigen Backfisch."
-      ],
-      [
-        "Avocado-Toast mit pochiertem Ei",
-        "Die cremige Textur des Eies wird durch die lebendige Karbonisierung gereinigt."
-      ]
-    ]
-  },
-  {
-    "beer": "Dunkles Weizen",
-    "pairings": [
-      [
-        "Geschmorte Ochsenbäckchen",
-        "Kombination aus Banane, Nelke und dunklem Karamellmalz veredelt die dunkle Sauce."
-      ],
-      [
-        "Geräucherte Forelle mit Sahnemeerrettich",
-        "Die weiche Karamellsüße mildert den Rauch und die Schärfe des Meerrettichs elegant ab."
-      ],
-      [
-        "Kürbis-Ravioli in Salbeibutter",
-        "Nussige Aromen des Kürbisses matchen fantastisch mit dem dunklen Weizenmalz."
-      ]
-    ]
-  },
-  {
-    "beer": "Kristallweizen",
-    "pairings": [
-      [
-        "Gebackenes Hähnchenschnitzel",
-        "Die extreme Spritzigkeit durch die Filtration schneidet messerscharf durch Frittiertes."
-      ],
-      [
-        "Gebratene Jakobsmuscheln auf Zitronenrisotto",
-        "Die feine Perlage wirkt wie ein spritziger Schaumwein zu den edlen Muscheln."
-      ],
-      [
-        "Frischer Sommersalat mit Radieschen",
-        "Funktioniert wie ein spritziger Champagner-Ersatz, sehr erfrischend."
-      ]
-    ]
-  },
-  {
-    "beer": "Fruchtbier",
-    "pairings": [
-      [
-        "Entenbrust an Kirschsauce",
-        "Fruchtige Noten (oft Kriek/Himbeere) spiegeln die Fruchtsauce des Gerichts."
-      ],
-      [
-        "Gebeizter Lachs (Graved Lachs) mit Honig-Senf-Dill-Sauce",
-        "Die fruchtige Säure kontrastiert die Fettigkeit des Lachses wie ein Spritzer Zitrone."
-      ],
-      [
-        "Ziegenfrischkäse-Törtchen",
-        "Die knackige Fruchtsäure schneidet elegant durch die Fettstruktur des Käses."
-      ]
-    ]
-  },
-  {
-    "beer": "Alkoholfreies IPA",
-    "pairings": [
-      [
-        "Scharfes Rinder-Chili",
-        "Massive Hopfenaromatik bleibt trotz fehlendem Alkohol erhalten und kühlt die Schärfe."
-      ],
-      [
-        "Gebratener Lachs mit Teriyaki-Glasur",
-        "Fruchtige Hopfenaromen balancieren die süß-salzige Glasur des fettreichen Fisches."
-      ],
-      [
-        "Vegetarische Gemüse-Lasagne",
-        "Tomatensäure und geschmolzener Käse lieben das fruchtige Hopfen-Gegengewicht."
-      ]
-    ]
-  },
-  {
-    "beer": "English Porter",
-    "pairings": [
-      [
-        "Klassischer Shepherds Pie",
-        "Die milde, schokoladige Röstnote verbindet sich perfekt mit geschmortem Lammhack."
-      ],
-      [
-        "Frische Austern auf Eis",
-        "Klassisches historisches Pairing: Salzige Meeresfrische trifft auf schokoladige Röstmalze."
-      ],
-      [
-        "Gebackener Kürbis mit Feta",
-        "Die Malzsüße des Porters balanciert den salzigen, gebackenen Feta."
-      ]
-    ]
-  },
-  {
-    "beer": "American Porter",
-    "pairings": [
-      [
-        "Gegrilltes Ribeye-Steak mit BBQ-Kruste",
-        "Deutlich hopfiger und röstiger als die englische Variante, hält kräftigen Grillaromen stand."
-      ],
-      [
-        "Gegrillter Oktopus mit Paprika und Knoblauch",
-        "Röstaromen vom Grill und dunkles Malz verschmelzen zu einer tiefen Würze."
-      ],
-      [
-        "Gebackener Räuchertofu mit Barbecuesauce",
-        "Rauch- und Röstnoten verschmelzen zu einer intensiven Umami-Geschmackswelt."
-      ]
-    ]
-  },
-  {
-    "beer": "Imperial Porter",
-    "pairings": [
-      [
-        "Wildschweinbraten mit Preiselbeeren",
-        "Massiver Körper und hoher Alkoholgehalt tragen das intensive Aroma des Wildes."
-      ],
-      [
-        "In Dunkelbier geschmorte Rinder- und Thunfischbäckchen",
-        "Die schwere Malzstruktur trägt das extrem kräftige Aroma von geschmortem Thunfisch."
-      ],
-      [
-        "Dunkles Schokoladen-Fondue mit Früchten",
-        "Funktioniert perfekt als Dessert-Pairing; bricht die Süße mit Röstbittere auf."
-      ]
-    ]
-  },
-  {
-    "beer": "Irish Dry Stout",
-    "pairings": [
-      [
-        "Klassischer Rindfleisch-Eintopf (Irish Stew)",
-        "Die röstige Kaffeebittere schneidet durch die Schwere des stundenlang geschmörten Eintopfs."
-      ],
-      [
-        "Frische irische Felsenaustern",
-        "Das wohl berühmteste Meeresfrüchte-Pairing der Welt: Trockene Röstbittere trifft auf jodige Salzigkeit."
-      ],
-      [
-        "Gebackener Camembert mit Preiselbeeren",
-        "Die herbe Röstung balanciert den flüssigen, fetten Weißschimmelkäse."
-      ]
-    ]
-  },
-  {
-    "beer": "Oatmeal Stout",
-    "pairings": [
-      [
-        "Scharfes Rindergulasch mit Chilis",
-        "Kräftig gehopft und röstig, bietet es der massiven Gewürzdichte die Stirn."
-      ],
-      [
-        "Gegrillte Miesmuscheln mit Knoblauchbutter",
-        "Die cremige Hafertextur des Bieres schmiegt sich weich an die würzige Butter."
-      ],
-      [
-        "Kräftiges vegetarisches Linsen-Chili",
-        "Röstmalz gibt den bodenständigen Hülsenfrüchten eine tiefe, fleischähnliche Basis."
-      ]
-    ]
-  },
-  {
-    "beer": "New England IPA",
-    "pairings": [
-      [
-        "Hähnchen-Burrito mit milder Salsa",
-        "Die saftige, tropische Fruchtigkeit verhält sich wie eine Mango-Ananas-Salsa zum Huhn."
-      ],
-      [
-        "Garnelen-Ceviche mit Passionsfrucht und Mango",
-        "Die saftige Hopfenfruchtigkeit spiegelt die tropischen Aromen des Gerichts eins zu eins."
-      ],
-      [
-        "Thai-Som-Tam-Salat (Papayasalat)",
-        "Die fruchtige Süße des Bieres dämpft die scharfe, säuerliche Note des Salats."
-      ]
-    ]
-  },
-  {
-    "beer": "Session IPA",
-    "pairings": [
-      [
-        "Gegrillte Hähnchen-Tacos",
-        "Wenig Alkohol, aber viel Hopfenaroma; erfrischt beim Grillen, ohne zu ermüden."
-      ],
-      [
-        "Gegrillte Sardinen mit Meersalz und Zitrone",
-        "Leichter Körper und frische Zitrusnoten beleben den würzigen Fisch ohne zu überladen."
-      ],
-      [
-        "Vegetarische Quesadillas",
-        "Schnelles, leichtes Pairing; wäscht den Gaumen von geschmolzenem Käse frei."
-      ]
-    ]
-  },
-  {
-    "beer": "Double IPA",
-    "pairings": [
-      [
-        "Kräftiges Rinder-Curry (Vindaloo)",
-        "Hoher Alkoholgehalt und massive Bittere bezwingen selbst extrem scharfe Fleischgerichte."
-      ],
-      [
-        "Scharfes Garnelen-Vindaloo",
-        "Hoher Alkohol und massive Hopfenbittere fangen die extreme Chili-Schärfe auf."
-      ],
-      [
-        "Kräftiger, gereifter Cheddar-Käse",
-        "Das Bier hält der extremen Würze des reifen Käses spielend stand."
-      ]
-    ]
-  },
-  {
-    "beer": "West Coast IPA",
-    "pairings": [
-      [
-        "Klassischer Bacon-Burger",
-        "Die harzige, pinienartige Bittere kontrastiert das salzige Fett des Specks genial."
-      ],
-      [
-        "Frittierter Backfisch mit Sauce Tartare",
-        "Die trockene und harzige Bittere schneidet messerscharf durch die ölige Panade."
-      ],
-      [
-        "Scharfe vegetarische Pizza",
-        "Die ausgeprägte Bittere schneidet durch das Fett und betont die Chilischarfe."
-      ]
-    ]
-  },
-  {
-    "beer": "Sour IPA",
-    "pairings": [
-      [
-        "Gegrillte Hähnchenbrust mit Limetten-Marinade",
-        "Die Kombination aus Sauer und Hopfenfrucht spiegelt die zitrische Marinade perfekt."
-      ],
-      [
-        "Thunfisch-Tataki mit Yuzu-Dressing",
-        "Fruchtige Säure im Bier harmoniert genial mit dem zitrischen Yuzu-Aroma."
-      ],
-      [
-        "Ziegenkäse-Tarte mit frischen Feigen",
-        "Säure bricht den Käse, während die Hopfenfrucht hervorragend zur Feige passt."
-      ]
-    ]
-  },
-  {
-    "beer": "White IPA",
-    "pairings": [
-      [
-        "Geflügel-Paella mit Safran",
-        "Kombination aus Witbier-Gewürzen und IPA-Hopfen hebt den feinen Safran hervor."
-      ],
-      [
-        "Meeresfrüchte-Paella mit Safran",
-        "Koriander und fruchtiger Hopfen umschmeicheln Muscheln und Garnelen perfekt."
-      ],
-      [
-        "Spargel-Risotto mit Parmesan",
-        "Die Hefebrücke des Weizenanteils bindet die cremige Struktur des Risottos ab."
-      ]
-    ]
-  },
-  {
-    "beer": "Milkshake IPA",
-    "pairings": [
-      [
-        "Pulled Pork mit süßer Barbecue-Sauce",
-        "Die enthaltene Laktose (Milchzucker) fängt die Süße der BBQ-Sauce cremig auf."
-      ],
-      [
-        "Kokos-Garnelen-Curry (mild-scharf)",
-        "Die cremige Laktose-Süße verschmilzt nahtlos mit der Kokosmilch des Currys."
-      ],
-      [
-        "Scharf-süßes indisches Samosa",
-        "Die eingebraute Vanille/Laktose legt sich schützend und kühlend über die Schärfe."
-      ]
-    ]
-  },
-  {
-    "beer": "Brut IPA",
-    "pairings": [
-      [
-        "Gebratenes Entenfilet (Chinesisch)",
-        "Extrem trocken vergoren (wie Champagner), nimmt dem Entenfett sofort die Schwere."
-      ],
-      [
-        "Gebratener Hummer mit zerlassener Butter",
-        "Wirkt wie trockener Champagner und schneidet durch die reichhaltige Butter."
-      ],
-      [
-        "Frittierte Zucchiniblüten im Teigmantel",
-        "Kein Restzucker vorhanden, das Fett der Frittüre wird blitzscharf gecountert."
-      ]
-    ]
-  },
-  {
-    "beer": "English IPA",
-    "pairings": [
-      [
-        "Traditionelles britisches Roastbeef",
-        "Erdige, florale Hopfennoten (z.B. Goldings) und feste Malzbasis lieben rotes Fleisch."
-      ],
-      [
-        "Geräucherter Schellfisch (Cullen Skink)",
-        "Die feste Malzbasis und erdige Bittere balancieren den cremigen Räucherfisch-Eintopf."
-      ],
-      [
-        "Klassische englische Käseplatte (Stilton)",
-        "Die traditionelle Bittere schneidet durch den intensiven Blauschimmelkäse."
-      ]
-    ]
-  },
-  {
-    "beer": "Belgian IPA",
-    "pairings": [
-      [
-        "Belgisches Biergulasch (Carbonnade)",
-        "Die typisch würzige belgische Hefe verbindet sich toll mit der dichten Sauce."
-      ],
-      [
-        "Gegrillte Kaisergranate mit Kräuterbutter",
-        "Würzige Hefenoten und Hopfenbittere heben das süßliche Krustentierfleisch hervor."
-      ],
-      [
-        "Kräftiger Münsterkäse mit Kümmel",
-        "Die Kombination aus starkem Hopfen und wilder Hefe bezwingt den Stinkekäse."
-      ]
-    ]
-  },
-  {
-    "beer": "Black IPA",
-    "pairings": [
-      [
-        "Gegrilltes Rindersteak mit dunkler Kruste",
-        "Die Symbiose aus Röstmalzbittere und Hopfenbittere spiegelt die Steak-Röststoffe."
-      ],
-      [
-        "Gegrilltes Schwertfischsteak mit schwarzem Pfeffer",
-        "Dunkle Röstnoten und harziger Hopfen tragen das kräftige und fleischige Fischaroma."
-      ],
-      [
-        "Gegrillte Portobello-Pilze mit Knoblauch",
-        "Die erdigen Pilzaromen verschmelzen grandios mit der röstigen Hopfenpower."
-      ]
-    ]
-  },
-  {
-    "beer": "Roggen IPA",
-    "pairings": [
-      [
-        "Geschmorte Lammschulter",
-        "Der würzig-ölige Charakter des Roggenmalzes harmoniert perfekt mit Lammfleisch."
-      ],
-      [
-        "Graved Lachs auf Roggenbrot",
-        "Die würzige Roggennote im Bier greift das Brot auf und schneidet durch das Lachsfett."
-      ],
-      [
-        "Deftiger Linseneintopf mit Räuchertofu",
-        "Die schwere Textur des Roggens gibt dem vegetarischen Eintopf enorme Tiefe."
-      ]
-    ]
-  },
-  {
-    "beer": "Belgian Blond Ale",
-    "pairings": [
-      [
-        "Hähnchenbrust in Estragon-Rahmsauce",
-        "Die feine, leicht fruchtige Süße untermalt die cremige Kräutersauce elegant."
-      ],
-      [
-        "Seezunge Müllerin Art",
-        "Die feine Fruchtigkeit und weiche Süße ergänzen den edlen Plattfisch und die Butter."
-      ],
-      [
-        "Flammkuchen mit Crème fraîche und Zwiebeln",
-        "Die weiche Süße fängt die Schärfe der Zwiebeln ab und puffert den Teig."
-      ]
-    ]
-  },
-  {
-    "beer": "Belgian Pale Ale",
-    "pairings": [
-      [
-        "Gegrillte Schweinswürstchen",
-        "Weniger süß als Blond Ale, die feine Würze treibt das bodenständige Fleisch voran."
-      ],
-      [
-        "Belgische Fischsuppe (Waterzooi)",
-        "Die ausgewogene Malz-Hopfen-Struktur trägt den cremigen Fisch-Gemüse-Eintopf perfekt."
-      ],
-      [
-        "Belgische Pommes frites mit Mayonnaise",
-        "Klassiker-Pairing: Die Karbonisierung schneidet mühelos durch das Frittierfett."
-      ]
-    ]
-  },
-  {
-    "beer": "American Amber Ale",
-    "pairings": [
-      [
-        "Klassischer Cheeseburger mit Bacon",
-        "Die ausgeprägte Karamellmalznote liebt die Maillard-Kruste des Fleisches und den Speck."
-      ],
-      [
-        "Plankenlachs vom Grill mit Ahornsirup-Glasur",
-        "Karamellmalz verschmilzt mit der süßen Glasur und den Rauchspuren des Lachses."
-      ],
-      [
-        "Vegetarische Pizza mit getrockneten Tomaten",
-        "Die Malzsüße harmoniert fantastisch mit der tiefen Säure der getrockneten Tomaten."
-      ]
-    ]
-  },
-  {
-    "beer": "Dark Mild",
-    "pairings": [
-      [
-        "Englisches Cottage Pie",
-        "Sehr leicht im Alkohol, die feinen Toffeenoten untermalen das Rinderhack dezent."
-      ],
-      [
-        "Kippers (geräucherter Hering) mit Butterbrot",
-        "Leichter Körper und dezente Toffeenoten umschmeicheln den salzigen Räucherfisch."
-      ],
-      [
-        "Gegrilltes Gemüse",
-        "Die zarten Röstnoten des Bieres spiegeln die leichten Grillspuren des Gemüses."
-      ]
-    ]
-  },
-  {
-    "beer": "English Brown Ale",
-    "pairings": [
-      [
-        "Nussig marinierte Hähnchenspieße",
-        "Die charakteristische nussige Malznote des Bieres verschmilzt mit der Marinade."
-      ],
-      [
-        "Gebratenes Zanderfilet mit Haselnussbutter",
-        "Die nussigen Malzaromen des Bieres und die braune Butter verstärken sich gegenseitig."
-      ],
-      [
-        "Gegrillte Süßkartoffeln",
-        "Die natürliche Süße der Knolle wird durch die Karamellnoten toll unterstützt."
-      ]
-    ]
-  },
-  {
-    "beer": "American Brown Ale",
-    "pairings": [
-      [
-        "Gegrilltes Flank Steak mit Knoblauchbutter",
-        "Röstiger und hopfiger als die englische Variante, packt das kräftige Steak mühelos."
-      ],
-      [
-        "Gegrillter Thunfisch mit Soja-Ingwer-Marinade",
-        "Kräftige Röstnoten und Hopfenbittere halten der intensiven Umami-Marinade stand."
-      ],
-      [
-        "Geröstete Walnuss-Gnocchi in Salbeibutter",
-        "Die nussigen Noten des Bieres und der Gnocchi potenzieren sich genial."
-      ]
-    ]
-  },
-  {
-    "beer": "Cream Ale",
-    "pairings": [
-      [
-        "Gegrilltes Putenbrust-Steak",
-        "Extrem leicht, weich und spritzig; funktioniert wie ein perfekter, milder Durstlöscher."
-      ],
-      [
-        "Knusprige Fischstäbchen oder Backfisch-Nuggets",
-        "Die weiche Spritzigkeit erfrischt den Gaumen und überdeckt den milden Fisch nicht."
-      ],
-      [
-        "Frittierte Zwiebelringe",
-        "Die feine Kohlensäure wäscht den öligen Teigbelag sofort vom Gaumen."
-      ]
-    ]
-  },
-  {
-    "beer": "Steam Beer",
-    "pairings": [
-      [
-        "Gegrilltes Schweinekotelett",
-        "Die einzigartige Kombination aus Lagermalz und obergäriger Fruchtigkeit passt perfekt."
-      ],
-      [
-        "San Francisco Cioppino (Meeresfrüchte-Eintopf)",
-        "Das lokale Kult-Pairing: Robustes Malz und rustikaler Hopfen lieben die würzige Tomaten-Fischsuppe."
-      ],
-      [
-        "Gebackener Schafskäse mit Oliven",
-        "Die rustikale Struktur des Bieres hält dem intensiven Schafskäse stand."
-      ]
-    ]
-  },
-  {
-    "beer": "Kölsch",
-    "pairings": [
-      [
-        "Halve Hahn (Roggenbrötchen mit Gouda)",
-        "Traditionspairing: Das schlanke, leicht fruchtige Kölsch balanciert den fetten Käse."
-      ],
-      [
-        "Matjesfilet mit Zwiebelringen",
-        "Schlanke Eleganz und feine Fruchtigkeit balancieren den salzigen und fetten Hering."
-      ],
-      [
-        "Reibekuchen mit Apfelmus",
-        "Das schlanke Bier schneidet durch das Fett der Reibekuchen, Apfelmus matcht die Fruchtnote."
-      ]
-    ]
-  },
-  {
-    "beer": "Altbier",
-    "pairings": [
-      [
-        "Düsseldorfer Senfrostbraten",
-        "Die ausgeprägte Röstmalzbittere und Kernigkeit schmiegt sich perfekt an die Senfkruste."
-      ],
-      [
-        "Rheinischer Sauerbraten vom Lachs oder Aal",
-        "Die kernige Röstmalzbittere fängt die süß-saure Sauce und das Fischfett optimal auf."
-      ],
-      [
-        "Gereifter Mainzer Handkäse",
-        "Die kräftigen Malzaromen halten dem intensiven Aroma des Sauermilchkäses stand."
-      ]
-    ]
-  },
-  {
-    "beer": "Scotch Ale",
-    "pairings": [
-      [
-        "Geschmorte Hirschkeule mit Maronen",
-        "Die massive, torfig-süße Malzbombe trägt das schwere Wild- und Nussaroma mühelos."
-      ],
-      [
-        "Heißgeräucherter Lachs mit Honig-Glasur",
-        "Die tiefe Malzsüße umarmt den intensiven Rauch und das reiche Fett des Lachses."
-      ],
-      [
-        "Gebackene Feigen mit Ziegenkäse und Honig",
-        "Die extreme Restsüße des Bieres matcht die Honig-Feigen-Kombination perfekt."
-      ]
-    ]
-  },
-  {
-    "beer": "Irish Red Ale",
-    "pairings": [
-      [
-        "Klassischer Irish Stew mit Lamm",
-        "Feine Toffee- und Röstaromen untermalen das Fleisch, ohne es zu dominieren."
-      ],
-      [
-        "Krabbenkuchen (Crab Cakes) mit Remoulade",
-        "Karamellige Malznoten kontrastieren die würzige Kruste und die cremige Sauce."
-      ],
-      [
-        "Gebackene Kartoffelspalten mit Sour Cream",
-        "Die karamelligen Nuancen passen super zur Röstkruste der Kartoffeln."
-      ]
-    ]
-  },
-  {
-    "beer": "English Pale Ale",
-    "pairings": [
-      [
-        "Traditional Fish and Chips",
-        "Auch wenn es Fisch ist: Die malzige Balance und erdige Bittere lieben die fettige Panade."
-      ],
-      [
-        "Traditional Fish and Chips mit Erbsenpüree",
-        "Der absolute Pub-Klassiker: Erdige Hopfenbittere schneidet perfekt durch den Bierteig."
-      ],
-      [
-        "Gereifter englischer Cheddar",
-        "Klassisches Pub-Pairing; Malz und Hopfen balancieren den intensiven Käse."
-      ]
-    ]
-  },
-  {
-    "beer": "English Bitter",
-    "pairings": [
-      [
-        "Gegrillte Lammkoteletts mit Rosmarin",
-        "Die krautige Bittere verbindet sich hervorragend mit dem Rosmarin."
-      ],
-      [
-        "Gebratene Scholle mit Speckstippe",
-        "Die krautige Hopfenbittere kontrastiert den salzigen Speck und das zarte Fischfleisch."
-      ],
-      [
-        "Traditionelle Cornish Pasty (veggie)",
-        "Die feine Bitternote bricht den schweren Teigmantel perfekt auf."
-      ]
-    ]
-  },
-  {
-    "beer": "Münchner Dunkel",
-    "pairings": [
-      [
-        "Schweinebraten mit dunkler Biersauce",
-        "Die röstigen Brot- und Krustennoten des Bieres spiegeln die Bratenkruste eins zu eins."
-      ],
-      [
-        "Steckerlfisch (Makrele oder Forelle) vom Holzkohlegrill",
-        "Brotige Röstnoten harmonieren perfekt mit der knusprigen Haut des gegrillten Fisches."
-      ],
-      [
-        "Pilzpfanne mit Semmelknödeln",
-        "Die urige Kernigkeit des Dunklen untermalt das erdige Pilzaroma fantastisch."
-      ]
-    ]
-  },
-  {
-    "beer": "Schwarzbier",
-    "pairings": [
-      [
-        "Thüringer Rostbratwurst vom Grill",
-        "Die trockene, kaffeearomatische Röstbittere liebt das Grillaroma der Wurst."
-      ],
-      [
-        "Geräucherter Aal auf Schwarzbrot",
-        "Die trockene Röstbittere schneidet mühelos durch das extrem fette und rauchige Aalfleisch."
-      ],
-      [
-        "Kräftiges Linsengemüse mit Spätzle",
-        "Die dunklen Malzaromen geben den bodenständigen Linsen enorme Tiefe."
-      ]
-    ]
-  },
-  {
-    "beer": "Kellerbier",
-    "pairings": [
-      [
-        "Rustikale Brotzeit mit Speck und Leberwurst",
-        "Die unfiltrierte Hefe und milde Herbe binden das fettige Fleisch super ab."
-      ],
-      [
-        "Gebratener Saibling mit Kartoffel-Gurkensalat",
-        "Unfiltrierte Hefe und milde Herbe begleiten den heimischen Fisch harmonisch."
-      ],
-      [
-        "Frische Brezel mit Butter und Schnittlauch",
-        "Die Hefebrücke im Bier harmoniert fantastisch mit dem Teig der Brezel."
-      ]
-    ]
-  },
-  {
-    "beer": "Berliner Weisse",
-    "pairings": [
-      [
-        "Berliner Eisbein",
-        "Die extreme Milchsäuresäure schneidet wie ein Messer durch das fette Fleisch."
-      ],
-      [
-        "Rollmops (eingelegter Hering)",
-        "Säure trifft auf Säure: Die spritzige Milchsäure belebt den würzigen Hering maximal."
-      ],
-      [
-        "Pfannkuchen / Berliner Gebäck",
-        "Traditionell mit Schuss (Sirup); die Säure bricht die fettige Süße des Gebäcks."
-      ]
-    ]
-  },
-  {
-    "beer": "Gose",
-    "pairings": [
-      [
-        "Gegrillte Hähnchenbrust mit Koriander-Limetten-Marinade",
-        "Die salzige, säuerliche Gose spiegelt die Gewürze der Marinade perfekt."
-      ],
-      [
-        "Austern oder gedämpfte Venusmuscheln",
-        "Die natürliche Salzigkeit und Säure des Bieres wirken wie ein Spritzer Meerwasser und Zitrone."
-      ],
-      [
-        "Frischer Ziegenfrischkäse auf Rucola",
-        "Das Salz im Bier hebt den feinen Eigengeschmack des cremigen Käses."
-      ]
-    ]
-  },
-  {
-    "beer": "Imperial Stout",
-    "pairings": [
-      [
-        "Dunkles Rindergulasch mit Bitterschokolade",
-        "Brachiale Röstung (Kaffee/Kakao) und hoher Alkohol tragen intensivste Schmorgerichte."
-      ],
-      [
-        "Gegrillte Austern mit Speck und Parmesan",
-        "Die massive Röstung und Alkoholstärke bändigen die rauchig-salzige Kraft der überbackenen Austern."
-      ],
-      [
-        "Dunkles Schokoladen-Mousse (80% Kakao)",
-        "Das absolute Nonplusultra-Dessertpairing; Bitterkeit und Süße verschmelzen."
-      ]
-    ]
-  },
-  {
-    "beer": "Milk Stout",
-    "pairings": [
-      [
-        "Gegrillte Spareribs mit süßer Glasur",
-        "Der unvergorene Milchzucker (Laktose) puffert die herzhafte Würze ab."
-      ],
-      [
-        "Hummer-Bisque (cremige Hummersuppe)",
-        "Die cremige Laktose-Süße rundet die würzige und leicht bittere Krustentiersuppe ab."
-      ],
-      [
-        "Klassisches Tiramisu",
-        "Die Kaffeenoten des Desserts und die Cremigkeit des Bieres matchen perfekt."
-      ]
-    ]
-  },
-  {
-    "beer": "Stout",
-    "pairings": [
-      [
-        "Klassischer Rinderschmorbraten",
-        "Das röstige Allround-Profil stützt die dunkle Sauce und das Fleisch ideal."
-      ],
-      [
-        "Fisch-Pie mit cremiger Bechamel-Kruste",
-        "Die Röstmalze setzen einen spannenden Kontrast zur weichen und sahnigen Fischfüllung."
-      ],
-      [
-        "Gebackene Auberginen mit Miso-Glasur",
-        "Das intensive Umami der Miso-Paste liebt die dunkle Röstung des Stouts."
-      ]
-    ]
-  },
-  {
-    "beer": "Foreign Extra Stout",
-    "pairings": [
-      [
-        "Jamaican Jerk Chicken",
-        "Kräftiger und süßer als normales Stout; fängt extreme karibische Schärfe ab."
-      ],
-      [
-        "Karibischer scharfer Fisch-Eintopf",
-        "Kräftige Röstsüße und hoher Alkohol fangen die feurige Scotch-Bonnet-Schärfe auf."
-      ],
-      [
-        "Kräftiger Gorgonzola-Käse",
-        "Die massive Blauschimmel-Würze wird durch die Röstmalzpower elegant gebändigt."
-      ]
-    ]
-  },
-  {
-    "beer": "Belgian Golden Strong Ale",
-    "pairings": [
-      [
-        "Gegrilltes Freilandhuhn mit Kräuterbutter",
-        "Hoher Alkoholgehalt, aber schlanker Körper; schneidet durch Fett und hebt Kräuter."
-      ],
-      [
-        "Hummer Thermidor (überbackener Hummer)",
-        "Hoher Alkohol und spritzige Trockenheit schneiden durch die schwere Senf-Sahne-Sauce."
-      ],
-      [
-        "Klassisches Käsefondue",
-        "Die enorme Alkoholstärke und Spritzigkeit verflüssigen den schweren Käse im Magen."
-      ]
-    ]
-  },
-  {
-    "beer": "Belgian Dark Strong Ale",
-    "pairings": [
-      [
-        "Weihnachtliche Gans mit Füllung",
-        "Dörrobst- und Karamellaromen passen perfekt zu fettem Geflügel und dunkler Sauce."
-      ],
-      [
-        "Gegrillter Thunfisch mit Feigen-Balsamico-Reduktion",
-        "Dörrobstnoten im Bier matchen die dunkle Reduktion und das kräftige Thunfischfleisch."
-      ],
-      [
-        "Belgische Waffeln mit heißen Kirschen",
-        "Funktioniert genial als Dessert-Kombination; fängt die Frucht-Süße auf."
-      ]
-    ]
-  },
-  {
-    "beer": "Belgian Dubbel",
-    "pairings": [
-      [
-        "Geschmorte Rinderwangen",
-        "Die malzige Süße und Noten von Trockenpflaumen verfeinern die dunkle Sauce."
-      ],
-      [
-        "Gebratener Lachs mit Teriyaki-Sauce",
-        "Karamell- und Trockenfruchtnoten harmonieren wunderbar mit der süß-salzigen Glasur."
-      ],
-      [
-        "Gebackener Ziegenkäse",
-        "Süße Malznoten kontrastieren den salzigen, intensiven Ziegenkäse wunderbar."
-      ]
-    ]
-  },
-  {
-    "beer": "Belgian Tripel",
-    "pairings": [
-      [
-        "Fasanenbrust in Sahnesauce",
-        "Hoher Alkohol und würzige Hefe tragen die dichte, cremige Geflügelsauce."
-      ],
-      [
-        "Jakobsmuscheln in Safran-Sahnesauce",
-        "Würzige Hefe und hoher Alkohol tragen die luxuriöse Sauce perfekt."
-      ],
-      [
-        "Scharfes asiatisches Gemüse-Wokgericht",
-        "Die feine Restsüße des Tripels dämpft die Schärfe, während Hefe die Gewürze anhebt."
-      ]
-    ]
-  },
-  {
-    "beer": "Belgian Quadrupel",
-    "pairings": [
-      [
-        "Kräftiger Hirschpfeffer",
-        "Die absolute Königsklasse; massive Malzdichte und Alkohol fangen schwerstes Wild ab."
-      ],
-      [
-        "Geräucherter Stör oder Heilbutt mit Pflaumensauce",
-        "Die enorme Malzdichte und Dörrobstnote tragen selbst schwerste Räucherfische."
-      ],
-      [
-        "Reifer Roquefort-Käse",
-        "Das extreme Salz des Käses matcht die gewaltige Malzsüße des Quadrupels."
-      ]
-    ]
-  },
-  {
-    "beer": "Baltic Porter",
-    "pairings": [
-      [
-        "Geschmorte Entenkeule",
-        "Untergärig gebraut, dadurch sauberer, aber extrem malzig-röstig; perfekt für Ente."
-      ],
-      [
-        "Kaltgeräucherter Lachs mit dunklem Brot",
-        "Saubere Röstmalznoten und hohe Dichte ergänzen den intensiven Rauchgeschmack perfekt."
-      ],
-      [
-        "Dunkler Schokoladenkuchen",
-        "Die feinen Dörrobstnoten des Bieres wirken wie eine Fruchtbeilage zum Kuchen."
-      ]
-    ]
-  },
-  {
-    "beer": "Dunkler Bock",
-    "pairings": [
-      [
-        "Rehgulasch mit Spätzle",
-        "Die röstigen, kernigen Malzaromen stützen den intensiven Wildgeschmack."
-      ],
-      [
-        "Gebratenes Karpfenfilet in dunkler Biersauce",
-        "Kernige Malzaromen verbinden sich nahtlos mit der kräftigen Sauce und dem Fisch."
-      ],
-      [
-        "Linsen mit Spätzle (vegetarisch)",
-        "Der schwere Malzkörper gibt dem traditionellen Gericht das nötige Fundament."
-      ]
-    ]
-  },
-  {
-    "beer": "Heller Bock",
-    "pairings": [
-      [
-        "Gegrilltes Hähnchen (vom Spieß)",
-        "Kraftvoller als Helles, die feine Hopfenbittere schneidet durch das Fett der Haut."
-      ],
-      [
-        "Gebratener Heilbutt mit Senf-Dill-Sauce",
-        "Kräftiger Malzkörper und feine Bittere halten der würzigen Sauce mühelos stand."
-      ],
-      [
-        "Kässpätzle mit viel Bergkäse",
-        "Der hohe Alkoholgehalt hilft, den fetten, schweren Käse zu verdauen."
-      ]
-    ]
-  },
-  {
-    "beer": "Doppelbock",
-    "pairings": [
-      [
-        "Kräftige bayerische Schweinshaxe",
-        "Die enorme Malzdichte („Flüssiges Brot“) hält der fettesten Haxe problemlos stand."
-      ],
-      [
-        "Räucheraal oder Makrele mit Bratkartoffeln",
-        "Die enorme Malzdichte puffert den hohen Fett- und Salzgehalt des Räucherfisches ab."
-      ],
-      [
-        "Kräftiger Bergkäse (alt gereift)",
-        "Ein Gigantentreffen auf dem Gaumen; Malzkraft gegen intensive Käsereifung."
-      ]
-    ]
-  },
-  {
-    "beer": "Weizenbock",
-    "pairings": [
-      [
-        "Geschmorte Lammhaxe in Rotweinsauce",
-        "Die Kombination aus fruchtiger Weizenhefe und schwerem Malzkörper liebt Lamm."
-      ],
-      [
-        "Gegrillte Riesengarnelen mit Chili-Knoblauch-Butter",
-        "Fruchtige Hefe und kräftiger Malzkörper fangen die Schärfe und Knoblauchwürze ab."
-      ],
-      [
-        "Bananen-Split-Dessert",
-        "Die natürliche Bananennote der Hefe potenziert sich perfekt mit dem Dessert."
-      ]
-    ]
-  },
-  {
-    "beer": "Rauchbier",
-    "pairings": [
-      [
-        "Fränkische Schäufele",
-        "Klassiker: Das Buchenholzrauch-Aroma im Bier spiegelt die Kruste des Fleisches."
-      ],
-      [
-        "Geräucherte Forelle oder Lachsforelle",
-        "Buchenholzrauch im Glas spiegelt das Räucheraroma des Fisches eins zu eins."
-      ],
-      [
-        "Gegrillte Portobello-Pilze mit Räuchersalz",
-        "Das erdige Pilzaroma wird durch das intensive Rauchbier extrem aufgewertet."
-      ]
-    ]
-  },
-  {
-    "beer": "Barley Wine",
-    "pairings": [
-      [
-        "Langzeit-geschmorte Rinderrippe",
-        "Die extreme, weinartige Dichte und der hohe Alkohol schneiden durch schwerstes Fett."
-      ],
-      [
-        "Geschmorte Tintenfischtuben in Rotwein-Tomatensauce",
-        "Die weinartige Komplexität und Süße tragen die kräftige Meeresfrüchte-Sauce."
-      ],
-      [
-        "Reifster Stilton-Blauschimmelkäse",
-        "Der absolute Pairing-Himmel; extreme Süße trifft auf radikale Blauschimmel-Würze."
-      ]
-    ]
-  },
-  {
-    "beer": "Zwickelbier",
-    "pairings": [
-      [
-        "Wiener Schnitzel vom Schwein",
-        "Die feine Hefe im Bier bindet die Fettigkeit der Panade harmonisch ab."
-      ],
-      [
-        "Backfisch im Bierteig mit Remoulade",
-        "Die unfiltrierte Hefe harmoniert perfekt mit der knusprigen Teighülle des Fisches."
-      ],
-      [
-        "Frische Laugenbrezel mit Kräuterquark",
-        "Die getreidige Note des Zwickels harmoniert perfekt mit dem Laugenteig."
-      ]
-    ]
-  },
-  {
-    "beer": "Eisbock",
-    "pairings": [
-      [
-        "Edles Hirschfilet mit Trüffelkruste",
-        "Durch Gefrierkonzentration extrem dicht; hält mit den luxuriösesten Fleischaromen mithalten."
-      ],
-      [
-        "Kaviar auf Blinis mit Crème fraîche",
-        "Die intensive Konzentration und leichte Süße bilden einen luxuriösen Kontrast zum salzigen Kaviar."
-      ],
-      [
-        "Dunkler Schokoladen-Trüffel",
-        "Alkoholwärme und massive Röst-Süße explodieren förmlich mit dem Trüffel."
-      ]
-    ]
-  },
-  {
-    "beer": "Bière de Garde",
-    "pairings": [
-      [
-        "Geschmorte Kaninchenkeule",
-        "Die leicht kellerartigen, erdigen Malznoten passen perfekt zu feinem Wildgeflügel."
-      ],
-      [
-        "Bouillabaisse (französische Fischsuppe)",
-        "Erdige Malznoten und feine Würze tragen die komplexe Safran-Fischsuppe ideal."
-      ],
-      [
-        "Gebackener Camembert",
-        "Die feine Süße und der Alkohol brechen die weiße Rinde des Käses auf."
-      ]
-    ]
-  },
-  {
-    "beer": "Farmhouse Ale",
-    "pairings": [
-      [
-        "Gegrilltes Hähnchen mit Rosmarin",
-        "Die wilden, kräuterigen Hefenoten matchen perfekt mit mediterranen Gewürzen."
-      ],
-      [
-        "Gegrillte Dorade mit Fenchel und Zitrone",
-        "Kräuterige Hefenoten verbinden sich fantastisch mit dem mediterranen Fenchel-Aroma."
-      ],
-      [
-        "Ziegenkäse-Tarte mit Kräutern",
-        "Die charakteristische Hefenote harmoniert genial mit Ziegenkäse."
-      ]
-    ]
-  },
-  {
-    "beer": "Saison",
-    "pairings": [
-      [
-        "Gegrillte Putenbrust mit Zitrone",
-        "Pfeffrige, spritzige und extrem trockene Hefe belebt das magere Geflügel maximal."
-      ],
-      [
-        "Gedämpfte Miesmuscheln mit Kräutern und Knoblauch",
-        "Pfeffrige Würze und trockene Frische machen das Saison zum idealen Muschelbegleiter."
-      ],
-      [
-        "Gegrillter Spargel mit Olivenöl",
-        "Die knackige, herbe Frische kontrastiert das feine Spargelaroma elegant."
-      ]
-    ]
-  },
-  {
-    "beer": "Lambic",
-    "pairings": [
-      [
-        "Schweinebauch im asiatischen Stil",
-        "Die radikale Wildhefe-Säure schneidet das extrem fette Fleisch auf."
-      ],
-      [
-        "Frische Austern mit Schalotten-Vinaigrette",
-        "Die knackige Säure ersetzt den Spritzer Zitrone und hebt die Frische der Austern."
-      ],
-      [
-        "Gereifter, cremiger Ziegenkäse",
-        "Die extreme Säure bricht die Fettmoleküle des Käses sofort auf."
-      ]
-    ]
-  },
-  {
-    "beer": "Fruchtlambic",
-    "pairings": [
-      [
-        "Entenbrust an Himbeer-Reduktion",
-        "Die eingebrauten Früchte spiegeln die Fleischsauce."
-      ],
-      [
-        "Ceviche von der Jakobsmuschel mit Himbeer-Vinaigrette",
-        "Fruchtige Säure im Bier spiegelt die feine Marinade der rohen Muscheln wider."
-      ],
-      [
-        "Gebackener Schafskäse mit Feigen",
-        "Die Fruchtsäure schneidet durch den Schafskäse und matcht die Feige."
-      ]
-    ]
-  },
-  {
-    "beer": "Gueuze",
-    "pairings": [
-      [
-        "Fettes Schweinekotelett vom Grill",
-        "Die Champagner-ähnliche Säure und wilde Komplexität neutralisieren jedes Fett."
-      ],
-      [
-        "Frittierte Nordseekrabben (Kroketten)",
-        "Wie Champagner zu Meeresfrüchten: Die spritzige Säure schneidet durch das Frittierfett."
-      ],
-      [
-        "Klassische Brüssel-Waffel mit Puderzucker",
-        "Das Zusammenspiel aus saurem Bier und süßem Gebäck ist belgische Tradition."
-      ]
-    ]
-  },
-  {
-    "beer": "Catharina Sour",
-    "pairings": [
-      [
-        "Gegrillte Hähnchenspieße mit Ananas",
-        "Die brasilianische, extrem fruchtige Säure matcht das tropische Geflügel-Pairing."
-      ],
-      [
-        "Garnelen-Cocktail mit tropischen Früchten",
-        "Die fruchtige Säure belebt die Garnelen und matcht die süße Cocktailsauce."
-      ],
-      [
-        "Frischer Obstsalat mit Minze",
-        "Extrem erfrischend; das Bier wirkt selbst wie ein spritziger Frucht-Cocktail."
-      ]
-    ]
-  },
-  {
-    "beer": "Wild Ale",
-    "pairings": [
-      [
-        "Geschmorte Schweinebäckchen",
-        "Die wilde Säure bricht die dichte Struktur des geschmorten Fleisches auf."
-      ],
-      [
-        "Gegrillter Oktopus mit Zitrone und Olivenöl",
-        "Komplexe Säure und erdige Noten harmonieren perfekt mit den Röstaromen des Oktopus."
-      ],
-      [
-        "Kräftiger, reifer Ziegen-Hartkäse",
-        "Die funky Hefenoten des Bieres und das Käsearoma potenzieren sich."
-      ]
-    ]
-  },
-  {
-    "beer": "Flanders Red Ale",
-    "pairings": [
-      [
-        "Gegrilltes Lammkotelett mit Balsamico",
-        "Die Säure des Bieres spiegelt die Balsamico-Note eins zu eins."
-      ],
-      [
-        "Gebratenes Thunfischsteak mit Balsamico-Glasur",
-        "Die weinartige Säure spiegelt den Balsamico und balanciert den kräftigen Fisch."
-      ],
-      [
-        "Rotkohl-Eintopf mit Maronen",
-        "Die tiefe, rotweinhaltige Charakteristik des Bieres adelt den süßlichen Kohl."
-      ]
-    ]
-  },
-  {
-    "beer": "Oud Bruin",
-    "pairings": [
-      [
-        "Schweinebraten mit Pflaumensauce",
-        "Etwas malziger als Flanders Red; die Essigsäure harmoniert perfekt mit dunklen Früchten."
-      ],
-      [
-        "Matjesfilet mit Preiselbeer-Sahne",
-        "Die feine Süß-Sauer-Balance des Bieres ergänzt die fruchtige Sahnesauce ideal."
-      ],
-      [
-        "Gebackene Pflaumen im Teigmantel",
-        "Die malzige Restsüße und dezente Säure umarmen das warme Obst."
-      ]
-    ]
-  },
-  {
-    "beer": "Brett Beer",
-    "pairings": [
-      [
-        "Gegrillte Lammschulter mit Knoblauch",
-        "Die typischen Brett-Aromen (Leder/Stall) lieben das intensive Lammfleisch."
-      ],
-      [
-        "Gegrillte Sardinen vom Holzkohlegrill",
-        "Die rustikalen und erdigen Hefenoten halten dem intensiven Aroma der Sardinen stand."
-      ],
-      [
-        "Gereifter Pecorino-Käse",
-        "Die „funky“ Noten des Bieres kitzeln den feinen Schafskäsegeschmack hervor."
-      ]
-    ]
-  },
-  {
-    "beer": "Roggenbier",
-    "pairings": [
-      [
-        "Deftiges Leberkäs-Sandwich",
-        "Die typisch ölige, würzige Roggenstruktur gibt dem einfachen Fleisch enorme Wertigkeit."
-      ],
-      [
-        "Krabbenbrötchen auf dunklem Roggenbrot",
-        "Die würzige Roggenstruktur greift das Brot auf und umschmeichelt die süßen Krabben."
-      ],
-      [
-        "Kräftiges Bauernbrot mit Obazda",
-        "Roggenmalz im Glas und Roggenmehl im Brot bilden die perfekte Harmonie."
-      ]
-    ]
-  },
-  {
-    "beer": "Dampfbier",
-    "pairings": [
-      [
-        "Gegrillte Bratwürste",
-        "Obergärig auf Lagermalz gebraut; die milde Würze lässt der Wurst den Vortritt."
-      ],
-      [
-        "Gebratenes Forellenfilet mit Speckkartoffelsalat",
-        "Die milde Würze und feine Fruchtnote ergänzen den heimischen Fisch perfekt."
-      ],
-      [
-        "Kartoffelpuffer mit Kräuterquark",
-        "Die feine obergärige Fruchtnote belebt die fettigen Kartoffelpuffer."
-      ]
-    ]
-  },
-  {
-    "beer": "Maibock",
-    "pairings": [
-      [
-        "Gegrilltes Kalbssteak mit Kräutern",
-        "Kräftig, aber heller als Winterböcke; die Hopfenbittere passt perfekt zu zartem Fleisch."
-      ],
-      [
-        "Pochierter weißer Spargel mit Lachs und Hollandaise",
-        "Die kräftige Malzbasis und Hopfenherbe bezwingen die reiche Buttersauce mühelos."
-      ],
-      [
-        "Gegrillter Spargel mit Hollandaise",
-        "Die höhere Alkoholstärke und Herbe bezwingen die fette Buttersauce mühelos."
-      ]
-    ]
-  },
-  {
-    "beer": "Barrel Aged Beer",
-    "pairings": [
-      [
-        "Hirschrücken an Portweinsauce",
-        "Die Vanille- und Eichenaromen des Fasses verschmelzen mit dem Wildgericht."
-      ],
-      [
-        "Gegrillter Hummer mit Vanille-Butter",
-        "Die Eichen- und Vanillenoten aus dem Holzfass heben die Süße des Hummers luxuriös hervor."
-      ],
-      [
-        "Dunkle Schokoladentrüffel mit Meersalz",
-        "Holznoten, Alkoholwärme und Salz explodieren förmlich zu einem Luxus-Dessert."
-      ]
-    ]
-  },
-  {
-    "beer": "Session Lager",
-    "pairings": [
-      [
-        "Wiener Schnitzel vom Schwein",
-        "Extrem leicht und süffig; reinigt den Gaumen perfekt nach jedem fettigen Bissen."
-      ],
-      [
-        "Gebackene Scholle mit Kartoffelsalat",
-        "Sehr leicht und erfrischend; überdeckt den zarten Fisch nicht und löscht den Durst."
-      ],
-      [
-        "Gemüse-Quiche",
-        "Die feine Kohlensäure lockert den schweren Mürbeteig und das Ei auf."
-      ]
-    ]
-  },
-  {
-    "beer": "Cold IPA",
-    "pairings": [
-      [
-        "Scharfe Chicken Wings",
-        "Der ultra-cleane Abgang löscht die Schärfe, während der Hopfen die Aromen kickt."
-      ],
-      [
-        "Scharfe Garnelen-Tacos mit Chipotle-Mayo",
-        "Der eiskalte und knochentrockene Abgang kühlt die Chili-Schärfe sofort ab."
-      ],
-      [
-        "Scharfe vegetarische Nachos",
-        "Das eiskalte, schlanke Bierprofil besänftigt die brennenden Chilis sofort."
-      ]
-    ]
-  },
-  {
-    "beer": "Pastry Stout",
-    "pairings": [
-      [
-        "Gegrillte Spareribs mit Schoko-Chili",
-        "Extrem süß und dessertartig; verlangt nach einer verrückten, intensiv-würzigen Fleischkruste."
-      ],
-      [
-        "Gebratene Jakobsmuscheln mit Speck und Ahornsirup",
-        "Die extreme Süße und Röstung matchen den salzig-süßen Kontrast aus Speck und Muschel."
-      ],
-      [
-        "Vanille-Eis mit Espresso",
-        "Der ultimative Food-Porn; das süße Stout verschmilzt komplett mit dem Eis."
-      ]
-    ]
-  },
-  {
-    "beer": "Italian Pilsner",
-    "pairings": [
-      [
-        "Carpaccio vom Rind mit Olivenöl",
-        "Die späte Kalthopfung bringt florale Noten, die perfekt mit gutem Olivenöl matchen."
-      ],
-      [
-        "Frittura Mista (gemischte frittierte Meeresfrüchte)",
-        "Florale Hopfennoten und knackige Bittere schneiden perfekt durch die frittierten Meeresfrüchte."
-      ],
-      [
-        "Spaghetti Aglio e Olio",
-        "Die feine, noble Bittere schneidet messerscharf durch das Knoblauchöl."
-      ]
-    ]
-  },
-  {
-    "beer": "Grape Ale",
-    "pairings": [
-      [
-        "Gegrilltes Lammkarree",
-        "Die feine Weinsäure schneidet durch das Lammfett und veredelt den Geschmack."
-      ],
-      [
-        "Wolfsbarsch in Weißwein-Kräutersud",
-        "Die Traubennoten wirken wie ein Weißwein und harmonieren perfekt mit dem edlen Fisch."
-      ],
-      [
-        "Gorgonzola-Gnocchi mit Walnüssen",
-        "Wie ein süßer Dessertwein kontrastiert die Traubennote den Blauschimmelkäse."
-      ]
-    ]
-  },
-  {
-    "beer": "Hazy IPA",
-    "pairings": [
-      [
-        "Hähnchen-Fajitas mit Avocado",
-        "Extrem fruchtig (Saft-Vibe), aber leicht; erfrischt das Huhn saftig und modern."
-      ],
-      [
-        "Lachs-Poke-Bowl mit Mango und Avocado",
-        "Die saftige Tropenfrucht im Bier verbindet sich nahtlos mit der frischen Mango und dem Lachs."
-      ],
-      [
-        "Vegetarische Sommerrollen",
-        "Die fruchtige Frische passt genial zu den knackigen, rohen Gemüsestreifen."
-      ]
-    ]
-  },
-  {
-    "beer": "Red IPA",
-    "pairings": [
-      [
-        "Gegrillte Spareribs",
-        "Karamellnoten greifen die Kruste auf, während die IPA-Bittere das Fett spaltet."
-      ],
-      [
-        "Gegrilltes Lachssteak mit BBQ-Rub",
-        "Karamellmalz greift die süße Würzmischung auf und die Bittere schneidet durch das Fischfett."
-      ],
-      [
-        "Cheddar-Burger (vegetarisch)",
-        "Das rote Malzfundament hält der intensiven Käse-Würze locker stand."
-      ]
-    ]
-  },
-  {
-    "beer": "Tripel IPA",
-    "pairings": [
-      [
-        "Kräftiges Lamm-Curry",
-        "Die Kombination aus würziger belgischer Hefe und massivem Hopfen bezwingt das Lamm."
-      ],
-      [
-        "Würzige Meeresfrüchte-Bouillabaisse",
-        "Würzige Hefe und starker Hopfen halten den intensiven Knoblauch- und Safrannoten stand."
-      ],
-      [
-        "Münsterkäse mit Kümmel",
-        "Die wilde Hefe und starke Bittere bändigen den intensiv riechenden Käse."
-      ]
-    ]
-  },
-  {
-    "beer": "Session Pale Ale",
-    "pairings": [
-      [
-        "Puten-Wrap mit Frischkäse",
-        "Ein wunderbar leichtes Pairing für den Sommer, das den Wrap elegant erfrischt."
-      ],
-      [
-        "Gegrillte Garnelenspieße mit Zitronen-Kräuter-Öl",
-        "Milde Hopfenfruchtigkeit und leichter Körper erfrischen das Gericht ideal für den Sommer."
-      ],
-      [
-        "Gegrillte Zucchini mit Fetakäse",
-        "Die milde Hopfenfruchtigkeit harmoniert toll mit dem salzigen Feta."
-      ]
-    ]
-  },
-  {
-    "beer": "Festbier",
-    "pairings": [
-      [
-        "Gegrilltes halbes Hendl",
-        "Das absolute Original-Pairing; die feine Malzsüße liebt die salzige Hähnchenhaut."
-      ],
-      [
-        "Steckerlfisch vom Oktoberfest",
-        "Die saubere Malzsüße und der kräftige Körper tragen den würzig gegrillten Fisch mühelos."
-      ],
-      [
-        "Frische Wiesn-Brezn mit Butter",
-        "Die kernige, saubere Malznote des Festbiers verschmilzt mit dem Laugenteig."
-      ]
-    ]
-  },
-  {
-    "beer": "Leichtbier",
-    "pairings": [
-      [
-        "Gegrillte Putenbruststreifen auf Blattsalat",
-        "Sehr kalorien- und alkoholarm, herber als US-Light; perfekt für leichte Küche."
-      ],
-      [
-        "Gedünstetes Zanderfilet auf Blattspinat",
-        "Leichter Körper und feine Hopfenherbe begleiten den zarten Fisch ohne ihn zu beschweren."
-      ],
-      [
-        "Frischer Gurkensalat mit Dill",
-        "Die feine Hopfenherbe wirkt extrem belebend und kontrastiert den frischen Dill."
-      ]
-    ]
-  },
-  {
-    "beer": "American Strong Ale",
-    "pairings": [
-      [
-        "Gegrilltes Ribeye-Steak mit BBQ-Sauce",
-        "Brutale Malz- und Hopfenpower; hält der intensivsten, rauchigsten BBQ-Sauce stand."
-      ],
-      [
-        "Gegrillter Schwertfisch mit scharfer Chili-Glasur",
-        "Die massive Malz- und Hopfenpower hält dem fleischigen Fisch und der Schärfe stand."
-      ],
-      [
-        "Extrem reifer, scharfer Cheddar-Käse",
-        "Ein monumentales Pairing; die enorme Intensität des Bieres bezwingt den Käse."
-      ]
+  <div class="toolbar">
+    <button
+      class="theme-toggle"
+      id="themeToggle"
+      type="button"
+      role="switch"
+      aria-checked="false"
+      aria-label="Dark Mode"
+      title="Dark Mode aktivieren">
+
+      <svg class="moon-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true">
+        <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1
+          9 9 0 1 0 20.9 13.35Z"/>
+      </svg>
+
+      <svg class="sun-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M2 12h2M20 12h2
+          M4.93 4.93l1.42 1.42
+          M17.65 17.65l1.42 1.42
+          M4.93 19.07l1.42-1.42
+          M17.65 6.35l1.42-1.42"/>
+      </svg>
+
+    </button>
+  </div>
+
+  <header>
+    <h1>Food-Pairing-Guide</h1>
+    <p class="subtitle" id="subtitle">
+      Entdecke das passende Gericht zu deinem Bier.
+    </p>
+  </header>
+
+  <div class="field">
+    <label for="bierSuche">
+      <svg viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true">
+        <path d="M4 8h13v13H4z"/>
+        <path d="M17 10h3a2 2 0 0 1 2 2v3
+          a2 2 0 0 1-2 2h-3"/>
+        <path d="M4 8V5a3 3 0 0 1 5-2
+          3 3 0 0 1 5 0 3 3 0 0 1 3 3v2"/>
+        <path d="M8 11v7M13 11v7"/>
+      </svg>
+      Bierstil
+    </label>
+
+    <div class="search-wrapper">
+
+      <svg class="search-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="6.5"/>
+        <path d="m16 16 5 5"/>
+      </svg>
+
+      <input
+        id="bierSuche"
+        type="text"
+        placeholder="Bierstil suchen oder auswählen …"
+        autocomplete="off"
+        autocorrect="off"
+        spellcheck="false"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-controls="vorschlaege">
+
+      <button
+        type="button"
+        class="dropdown-toggle"
+        id="dropdownToggle"
+        aria-label="Alle Bierstile anzeigen"
+        aria-controls="vorschlaege"
+        aria-expanded="false">
+
+        <svg viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
+      </button>
+
+      <ul
+        class="suggestions"
+        id="vorschlaege"
+        role="listbox"
+        aria-label="Bierstile"
+        hidden>
+      </ul>
+
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="kategorie">
+      <svg viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true">
+        <path d="M3 2v7a4 4 0 0 0 8 0V2
+          M7 2v20M21 2c-4 3-5 7-5 12h5
+          M21 2v20"/>
+      </svg>
+      Kategorie
+    </label>
+
+    <select id="kategorie">
+      <option value="">Kategorie auswählen …</option>
+      <option value="0">Fleischgerichte</option>
+      <option value="1">Fisch &amp; Meeresfrüchte</option>
+      <option value="2">Vegetarische Gerichte</option>
+    </select>
+  </div>
+
+  <section
+    class="result"
+    id="ergebnis"
+    aria-live="polite"
+    aria-atomic="true">
+
+    <p class="placeholder">
+      Wähle einen Bierstil und eine Kategorie,
+      um dein passendes Food-Pairing zu entdecken.
+    </p>
+
+  </section>
+
+  <button class="reset" id="resetButton" type="button">
+    <svg viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true">
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+      <path d="M3 3v5h5"/>
+    </svg>
+    Auswahl zurücksetzen
+  </button>
+
+  <footer>
+    <a class="backlink" href="https://onlyscheli.com">
+      <svg viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true">
+        <path d="m12 5-7 7 7 7M5 12h14"/>
+      </svg>
+      Back to onlyscheli.com
+    </a>
+  </footer>
+
+</main>
+
+<script>
+
+/* =========================================
+   BIERDATENBANK
+   Reihenfolge:
+   0 = Fleisch
+   1 = Fisch und Meeresfrüchte
+   2 = Vegetarisch
+   ========================================= */
+
+const daten = [
+
+  {
+    beer: "Altbier",
+    pairings: [
+      ["Rheinischer Sauerbraten",
+       "Herbe Hopfennoten und röstiges Malz ergänzen die süßsäuerliche Sauce."],
+      ["Gebratener Zander mit Speckkartoffeln",
+       "Die malzige Würze harmoniert mit den Röstaromen und dem herzhaften Charakter."],
+      ["Pilzragout mit Semmelknödeln",
+       "Erdige Pilzaromen treffen auf die nussigen Malznoten des Altbiers."]
+    ]
+  },
+
+  {
+    beer: "American Amber Ale",
+    pairings: [
+      ["BBQ-Spareribs",
+       "Karamellmalz ergänzt die süßliche BBQ-Sauce, während Hopfenbittere einen Kontrast zum Fett bildet."],
+      ["Gegrillter Lachs",
+       "Malzige Süße und Zitrushopfen harmonieren mit den Röstaromen des Lachses."],
+      ["Gegrillter Halloumi",
+       "Die malzige Basis ergänzt den salzigen Käse und seine Röstaromen."]
+    ]
+  },
+
+  {
+    beer: "American Brown Ale",
+    pairings: [
+      ["Rinderbraten",
+       "Nussige und karamellige Malzaromen unterstreichen den kräftigen Bratengeschmack."],
+      ["Gebratene Forelle mit Mandeln",
+       "Die Nussnoten des Biers greifen die gerösteten Mandeln auf."],
+      ["Linsenragout mit Pilzen",
+       "Erdige und röstige Aromen verbinden Bier und Gericht."]
+    ]
+  },
+
+  {
+    beer: "American IPA",
+    aliases: ["India Pale Ale", "IPA"],
+    pairings: [
+      ["Pulled-Pork-Burger",
+       "Kräftige Hopfenbittere kontrastiert das Fett, fruchtige Hopfenaromen ergänzen die BBQ-Sauce."],
+      ["Fischtacos mit Limette",
+       "Zitrusartige Hopfenaromen passen zur Limette und den frischen Kräutern."],
+      ["Burger mit gegrilltem Gemüse",
+       "Hopfenbittere und fruchtige Aromen ergänzen das geröstete Gemüse."]
+    ]
+  },
+
+  {
+    beer: "American Lager",
+    pairings: [
+      ["Cheeseburger",
+       "Der leichte, spritzige Charakter erfrischt zwischen den herzhaften Bissen."],
+      ["Fish and Chips",
+       "Kohlensäure und schlanker Körper bilden einen Kontrast zur frittierten Panade."],
+      ["Gemüsepizza",
+       "Das zurückhaltende Bier lässt Gemüse und Käse im Vordergrund."]
+    ]
+  },
+
+  {
+    beer: "American Pale Ale",
+    aliases: ["APA"],
+    pairings: [
+      ["Gegrilltes Hähnchen",
+       "Zitrusartige Hopfennoten ergänzen die Grillwürze."],
+      ["Garnelen mit Zitronenbutter",
+       "Fruchtiger Hopfen greift die Zitrusaromen auf."],
+      ["Avocado-Gemüse-Burger",
+       "Die Hopfenbittere bildet einen angenehmen Kontrast zur cremigen Avocado."]
+    ]
+  },
+
+  {
+    beer: "American Stout",
+    pairings: [
+      ["Gegrilltes Ribeye-Steak",
+       "Kräftige Röstnoten ergänzen die dunkle Grillkruste."],
+      ["Gegrillte Austern",
+       "Salzige Meeresaromen bilden einen spannenden Kontrast zu Kaffee- und Röstnoten."],
+      ["Schwarze-Bohnen-Chili",
+       "Dunkles Malz harmoniert mit den erdigen Bohnen und der würzigen Sauce."]
+    ]
+  },
+
+  {
+    beer: "American Wheat Beer",
+    pairings: [
+      ["Zitronen-Kräuter-Hähnchen",
+       "Der leichte Weizencharakter passt zu frischen Kräutern und Zitrone."],
+      ["Garnelensalat",
+       "Spritzigkeit und milde Getreidenoten ergänzen das leichte Gericht."],
+      ["Spargelrisotto",
+       "Die zurückhaltende Malzbasis lässt die feinen Spargelaromen bestehen."]
+    ]
+  },
+
+  {
+    beer: "Baltic Porter",
+    pairings: [
+      ["Geschmorte Rinderbacken",
+       "Dunkle Frucht-, Karamell- und Schokoladennoten ergänzen die intensive Schmorjus."],
+      ["Geräucherter Aal",
+       "Kräftiges Malz und dunkle Fruchtaromen passen zum fettreichen Räucherfisch."],
+      ["Steinpilzragout",
+       "Die erdigen Pilzaromen harmonieren mit dem dunklen Malz."]
+    ]
+  },
+
+  {
+    beer: "Barley Wine",
+    pairings: [
+      ["Geschmorte Lammkeule",
+       "Der kräftige Malzkörper ergänzt die intensive Würze des Lamms."],
+      ["Gegrillter Schwertfisch",
+       "Ein kräftig gewürzter Schwertfisch kann dem intensiven Bier standhalten."],
+      ["Blauschimmelkäse mit Walnüssen",
+       "Malzsüße und Trockenfruchtnoten kontrastieren die salzige Käsewürze."]
+    ]
+  },
+
+  {
+    beer: "Belgian Blonde Ale",
+    pairings: [
+      ["Hähnchen in Kräutersauce",
+       "Fruchtige Hefenoten ergänzen die milde Kräuterwürze."],
+      ["Muscheln in Weißweinsud",
+       "Die lebendige Kohlensäure und fruchtige Hefe passen zum salzigen Muschelsud."],
+      ["Ziegenkäsetarte",
+       "Milde Malzsüße kontrastiert die feine Säure des Ziegenkäses."]
+    ]
+  },
+
+  {
+    beer: "Belgian Dark Strong Ale",
+    pairings: [
+      ["Hirschragout",
+       "Dunkle Fruchtnoten und kräftiges Malz ergänzen die Wildaromen."],
+      ["Geräucherter Lachs mit Linsen",
+       "Das intensive Gericht harmoniert mit den malzigen und fruchtigen Bieraromen."],
+      ["Gereifter Bergkäse",
+       "Die komplexe Malzsüße bildet einen Kontrast zur kräftigen Käsewürze."]
+    ]
+  },
+
+  {
+    beer: "Belgian Dubbel",
+    pairings: [
+      ["Flämischer Rinderschmortopf",
+       "Karamell und dunkle Fruchtnoten greifen die Aromen des Schmorgerichts auf."],
+      ["Gebratener Lachs mit Malzglasur",
+       "Die malzige Süße ergänzt die karamellisierte Glasur."],
+      ["Geschmorte Pilze mit Polenta",
+       "Erdige Pilze und süßliche Malznoten bilden eine harmonische Kombination."]
+    ]
+  },
+
+  {
+    beer: "Belgian Golden Strong Ale",
+    pairings: [
+      ["Schweinefilet mit Kräutern",
+       "Fruchtige Hefenoten und ein trockener Abgang ergänzen die Kräuterwürze."],
+      ["Gegrillter Hummer",
+       "Die intensive Fruchtigkeit passt zur süßlichen Note des Hummerfleischs."],
+      ["Gereifter Gouda",
+       "Fruchtige Bieraromen und Kohlensäure kontrastieren den kräftigen Käse."]
+    ]
+  },
+
+  {
+    beer: "Belgian Pale Ale",
+    pairings: [
+      ["Gebratenes Hähnchen",
+       "Milde Malznoten und fruchtige Hefe ergänzen die goldbraune Kruste."],
+      ["Forelle mit Kräuterbutter",
+       "Die ausgewogene Würze passt zu Fisch und frischen Kräutern."],
+      ["Gemüsequiche",
+       "Milde Malzsüße harmoniert mit dem gebackenen Teig und Gemüse."]
+    ]
+  },
+
+  {
+    beer: "Belgian Quadrupel",
+    aliases: ["Quad"],
+    pairings: [
+      ["Geschmorte Entenkeule",
+       "Rosinen-, Pflaumen- und Karamellnoten ergänzen das kräftige Entenfleisch."],
+      ["Geräucherter Aal mit Pflaumenchutney",
+       "Dunkle Fruchtaromen greifen das Chutney auf."],
+      ["Blauschimmelkäse mit Feigen",
+       "Die komplexe Süße kontrastiert den salzigen Käse und ergänzt die Feigen."]
+    ]
+  },
+
+  {
+    beer: "Belgian Tripel",
+    pairings: [
+      ["Schweinefilet mit Senfsauce",
+       "Fruchtige und pfeffrige Hefenoten ergänzen die würzige Sauce."],
+      ["Jakobsmuscheln mit Butter",
+       "Lebendige Kohlensäure und trockener Abgang kontrastieren die Butter."],
+      ["Gereifter Ziegenkäse",
+       "Fruchtige Hefearomen harmonieren mit der charakteristischen Käsewürze."]
+    ]
+  },
+
+  {
+    beer: "Berliner Weisse",
+    pairings: [
+      ["Hähnchensalat mit Apfel",
+       "Die Milchsäure des Biers ergänzt die fruchtige Frische des Salats."],
+      ["Ceviche",
+       "Die erfrischende Säure harmoniert mit der Zitrusmarinade."],
+      ["Ziegenkäse mit Roter Bete",
+       "Die Biersäure kontrastiert die erdige Süße der Roten Bete."]
+    ]
+  },
+
+  {
+    beer: "Bière de Garde",
+    pairings: [
+      ["Gebratene Ente",
+       "Malzige und leicht karamellige Aromen ergänzen die kräftige Entenhaut."],
+      ["Gebratener Kabeljau mit Pilzen",
+       "Die Malzwürze harmoniert mit den erdigen Pilznoten."],
+      ["Kartoffelgratin",
+       "Brotige Malzaromen ergänzen die goldbraune Käsekruste."]
+    ]
+  },
+
+  {
+    beer: "Black IPA",
+    aliases: ["Cascadian Dark Ale", "IPA"],
+    pairings: [
+      ["Gegrilltes Rindersteak",
+       "Röstmalz ergänzt die Grillkruste, Hopfenbittere kontrastiert das Fett."],
+      ["Geräucherter Lachs",
+       "Dunkle Malznoten und harziger Hopfen ergänzen das Raucharoma."],
+      ["Gegrillter Portobello-Pilz",
+       "Erdige Pilznoten harmonieren mit Röstmalz und kräftigem Hopfen."]
+    ]
+  },
+
+  {
+    beer: "Blonde Ale",
+    pairings: [
+      ["Hähnchenschnitzel",
+       "Mildes Malz und Kohlensäure passen zur knusprigen Panade."],
+      ["Gebratene Scholle",
+       "Der leichte Bierkörper überdeckt die feinen Fischaromen nicht."],
+      ["Gemüsefladen",
+       "Die ausgewogene Malzbasis ergänzt das gebackene Gemüse."]
+    ]
+  },
+
+  {
+    beer: "Bockbier",
+    aliases: ["Bock"],
+    pairings: [
+      ["Schweinsbraten",
+       "Kräftiges Malz und brotige Aromen ergänzen die Bratenkruste."],
+      ["Gebratener Karpfen",
+       "Der malzige Körper passt zum kräftigen Geschmack des Fischs."],
+      ["Käsespätzle",
+       "Malzsüße harmoniert mit Röstzwiebeln und würzigem Käse."]
+    ]
+  },
+
+  {
+    beer: "Braggot",
+    pairings: [
+      ["Honigglasierte Entenbrust",
+       "Die Honigaromen des Biers greifen die Glasur auf."],
+      ["Lachs mit Honig-Senf-Glasur",
+       "Honignoten ergänzen die süßwürzige Marinade."],
+      ["Ziegenkäse mit Honig und Nüssen",
+       "Die Honigsüße bildet eine Verbindung zum Gericht und kontrastiert den Käse."]
+    ]
+  },
+
+  {
+    beer: "Brut IPA",
+    aliases: ["IPA"],
+    pairings: [
+      ["Hähnchen mit Zitronenkruste",
+       "Der trockene, spritzige Charakter ergänzt die frische Zitronenwürze."],
+      ["Austern",
+       "Der trockene Abgang und die Kohlensäure passen zu salzigen Meeresaromen."],
+      ["Spargel mit Zitronenvinaigrette",
+       "Fruchtige Hopfenaromen ergänzen die Vinaigrette."]
+    ]
+  },
+
+  {
+    beer: "California Common",
+    aliases: ["Steam Beer"],
+    pairings: [
+      ["Gegrilltes Schweinekotelett",
+       "Toastiges Malz und würziger Hopfen ergänzen die Grillnoten."],
+      ["Gebratener Lachs",
+       "Die malzige Basis passt zur goldbraunen Kruste."],
+      ["Gegrilltes Gemüse mit Halloumi",
+       "Malz und Hopfen ergänzen die salzigen und gerösteten Aromen."]
+    ]
+  },
+
+  {
+    beer: "Cream Ale",
+    pairings: [
+      ["Chicken Wings mit milder Würzung",
+       "Der schlanke, milde Charakter lässt die Gewürze im Vordergrund."],
+      ["Frittierte Calamari",
+       "Kohlensäure sorgt für einen erfrischenden Kontrast zur Panade."],
+      ["Maispuffer mit Kräuterdip",
+       "Milde Getreidenoten greifen die Süße des Maises auf."]
+    ]
+  },
+
+  {
+    beer: "Czech Amber Lager",
+    pairings: [
+      ["Schweinebraten mit Knödeln",
+       "Karamellige Malznoten ergänzen die Bratensauce."],
+      ["Gebratener Karpfen",
+       "Brotige Malzaromen passen zur knusprigen Fischhaut."],
+      ["Kartoffelpuffer mit Pilzen",
+       "Toastiges Malz harmoniert mit den Röstaromen."]
+    ]
+  },
+
+  {
+    beer: "Czech Dark Lager",
+    pairings: [
+      ["Rindergulasch",
+       "Dunkles Malz und milde Röstnoten ergänzen die würzige Sauce."],
+      ["Geräucherte Forelle",
+       "Röstige Malzaromen greifen die Rauchwürze auf."],
+      ["Pilzgulasch",
+       "Dunkle Malznoten harmonieren mit dem erdigen Pilzgeschmack."]
+    ]
+  },
+
+  {
+    beer: "Czech Pilsner",
+    aliases: ["Böhmisches Pils", "Pils"],
+    pairings: [
+      ["Wiener Schnitzel",
+       "Würziger Hopfen und Kohlensäure kontrastieren die frittierte Panade."],
+      ["Gebratene Forelle",
+       "Die ausgewogene Bittere ergänzt die feinen Röstaromen."],
+      ["Gebackener Käse",
+       "Hopfenbittere bildet einen Kontrast zum cremigen Käse."]
+    ]
+  },
+
+  {
+    beer: "Dampfbier",
+    pairings: [
+      ["Schweinebraten mit Kräutern",
+       "Milde fruchtige Hefenoten ergänzen die herzhafte Bratenwürze."],
+      ["Gebratene Forelle",
+       "Die zurückhaltende Malzbasis passt zu milden Fischaromen."],
+      ["Semmelknödel mit Pilzsauce",
+       "Getreidenoten harmonieren mit Knödeln und erdigen Pilzen."]
+    ]
+  },
+
+  {
+    beer: "Dinkelbier",
+    pairings: [
+      ["Kräuterhähnchen mit Wurzelgemüse",
+       "Nussige Getreidenoten ergänzen das geröstete Gemüse."],
+      ["Forelle mit Mandelbutter",
+       "Der kernige Getreidecharakter greift die Mandelaromen auf."],
+      ["Dinkelrisotto mit Waldpilzen",
+       "Getreide- und Pilzaromen schaffen eine erdige Verbindung."]
+    ]
+  },
+
+  {
+    beer: "Doppelbock",
+    pairings: [
+      ["Geschmorte Rinderbacken",
+       "Intensive Malzsüße und dunkle Brotnoten ergänzen die Schmorjus."],
+      ["Geräucherter Aal",
+       "Kräftige Malzaromen passen zum intensiven, fettreichen Fisch."],
+      ["Gereifter Bergkäse mit Walnüssen",
+       "Malzige Süße kontrastiert die salzige Käsewürze."]
+    ]
+  },
+
+  {
+    beer: "Double IPA",
+    aliases: ["DIPA", "Imperial IPA", "IPA"],
+    pairings: [
+      ["BBQ-Brisket",
+       "Intensive Hopfenaromen und Bittere bilden einen Kontrast zum kräftigen Fleisch."],
+      ["Gegrillter Thunfisch mit Sesam",
+       "Der intensive Fischgeschmack kann dem kräftigen Hopfen standhalten."],
+      ["Würziger Cheddar-Burger",
+       "Kräftiger Käse und intensive Hopfenaromen begegnen sich auf Augenhöhe."]
+    ]
+  },
+
+  {
+    beer: "Dry Stout",
+    aliases: ["Irish Stout"],
+    pairings: [
+      ["Rindfleischpastete",
+       "Trockene Röstnoten ergänzen die herzhafte Fleischfüllung."],
+      ["Austern",
+       "Kaffeeartige Röstnoten kontrastieren die salzigen Meeresaromen."],
+      ["Pilzpastete",
+       "Erdige Pilznoten harmonieren mit dem trockenen Röstmalz."]
+    ]
+  },
+
+  {
+    beer: "Dunkelbier",
+    aliases: ["Munich Dunkel", "Münchner Dunkel"],
+    pairings: [
+      ["Schweinsbraten mit Knödeln",
+       "Brotige und karamellige Malzaromen ergänzen die Bratenkruste."],
+      ["Gebratene Forelle mit brauner Butter",
+       "Nussige Malznoten greifen die Aromen der gebräunten Butter auf."],
+      ["Käsespätzle mit Röstzwiebeln",
+       "Dunkles Malz harmoniert mit den süßlichen Röstzwiebeln."]
+    ]
+  },
+
+  {
+    beer: "Dunkelweizen",
+    aliases: ["Dunkles Weißbier"],
+    pairings: [
+      ["Gebratene Ente mit Rotkraut",
+       "Fruchtige Hefenoten und dunkles Malz ergänzen das süßliche Rotkraut."],
+      ["Geräucherte Forelle",
+       "Malzige und würzige Hefearomen passen zum Rauchgeschmack."],
+      ["Pilzknödel mit brauner Butter",
+       "Nussige und brotige Malznoten ergänzen die Pilze."]
+    ]
+  },
+
+  {
+    beer: "Eisbock",
+    pairings: [
+      ["Hirschbraten mit Preiselbeeren",
+       "Konzentrierte Malz- und Trockenfruchtnoten ergänzen Wild und Beeren."],
+      ["Geräucherter Aal mit Zwiebelchutney",
+       "Das intensive Gericht bietet ein Gegengewicht zum kräftigen Bier."],
+      ["Blauschimmelkäse mit Datteln",
+       "Konzentrierte Malzsüße kontrastiert den salzigen Käse."]
+    ]
+  },
+
+  {
+    beer: "Emmerbier",
+    aliases: ["Emmer", "Urgetreidebier"],
+    pairings: [
+      ["Geschmorter Hirschbraten mit Wurzelgemüse",
+       "Die häufig kernigen, nussigen und erdigen Getreidenoten des Emmers ergänzen das Wild und das geröstete Wurzelgemüse."],
+      ["Gebratenes Forellenfilet mit Haselnussbutter",
+       "Nussige Getreidearomen greifen die Haselnussbutter auf und ergänzen die Röstaromen des Fischs."],
+      ["Emmer-Risotto mit Steinpilzen",
+       "Der kernige Charakter des Emmers verbindet Bier und Gericht, während Steinpilze die erdigen Aromen unterstreichen."]
+    ]
+  },
+
+  {
+    beer: "English Bitter",
+    pairings: [
+      ["Roastbeef mit Yorkshire Pudding",
+       "Brotige Malznoten und ausgewogene Bittere ergänzen das herzhafte Gericht."],
+      ["Fish and Chips",
+       "Milde Hopfenbittere kontrastiert die frittierte Panade."],
+      ["Cheddar-Sandwich",
+       "Malzsüße und erdiger Hopfen passen zum würzigen Käse."]
+    ]
+  },
+
+  {
+    beer: "English Brown Ale",
+    pairings: [
+      ["Schweinebraten mit Apfelsauce",
+       "Nussige und karamellige Malznoten ergänzen die süßliche Sauce."],
+      ["Forelle mit gerösteten Mandeln",
+       "Die Nussaromen des Biers greifen die Mandeln auf."],
+      ["Nussbraten",
+       "Malzige und nussige Aromen verbinden Bier und Gericht."]
+    ]
+  },
+
+  {
+    beer: "English IPA",
+    aliases: ["India Pale Ale", "IPA"],
+    pairings: [
+      ["Lammkoteletts mit Rosmarin",
+       "Erdige und kräuterartige Hopfenaromen ergänzen den Rosmarin."],
+      ["Gegrillter Kabeljau",
+       "Würziger Hopfen und malzige Noten ergänzen die Grillkruste."],
+      ["Gereifter Cheddar",
+       "Malzsüße und Hopfenbittere bilden einen Kontrast zum salzigen Käse."]
+    ]
+  },
+
+  {
+    beer: "English Mild",
+    pairings: [
+      ["Würstchen mit Kartoffelpüree",
+       "Milde Karamellnoten passen zur herzhaften Würzung."],
+      ["Gebratene Scholle mit Butter",
+       "Der leichte Malzkörper überdeckt die feinen Fischaromen nicht."],
+      ["Pilztoast",
+       "Brotige und leicht röstige Malznoten ergänzen den Toast."]
+    ]
+  },
+
+  {
+    beer: "English Pale Ale",
+    pairings: [
+      ["Steak and Ale Pie",
+       "Brotige Malznoten und erdiger Hopfen ergänzen die kräftige Fleischfüllung."],
+      ["Gebratener Kabeljau",
+       "Ausgewogene Bittere und Malz passen zur goldbraunen Kruste."],
+      ["Cheddar-Zwiebel-Tarte",
+       "Karamellige Malznoten ergänzen die gebackenen Zwiebeln."]
+    ]
+  },
+
+  {
+    beer: "Extra Special Bitter",
+    aliases: ["ESB"],
+    pairings: [
+      ["Roastbeef mit Bratkartoffeln",
+       "Malzige Tiefe und würziger Hopfen ergänzen die Röstaromen."],
+      ["Fish and Chips",
+       "Hopfenbittere kontrastiert die knusprige Panade."],
+      ["Gereifter Cheddar mit Zwiebelchutney",
+       "Karamellmalz harmoniert mit der Süße des Chutneys."]
+    ]
+  },
+
+  {
+    beer: "Festbier",
+    pairings: [
+      ["Brathendl",
+       "Brotiges Malz und milde Hopfenwürze ergänzen die knusprige Haut."],
+      ["Steckerlfisch",
+       "Die ausgewogene Malzbasis passt zu den kräftigen Grillnoten."],
+      ["Obazda mit Brezel",
+       "Malzsüße und Getreidenoten harmonieren mit Käse und Laugengebäck."]
+    ]
+  },
+
+  {
+    beer: "Flanders Red Ale",
+    pairings: [
+      ["Entenbrust mit Kirschsauce",
+       "Fruchtige Säure und beerige Noten greifen die Kirschsauce auf."],
+      ["Thunfisch mit Balsamico",
+       "Die komplexe Säure des Biers ergänzt die Balsamico-Würze."],
+      ["Ziegenkäse mit karamellisierten Zwiebeln",
+       "Fruchtige Säure bildet einen Kontrast zur süßlichen Zwiebelnote."]
+    ]
+  },
+
+  {
+    beer: "Foreign Extra Stout",
+    pairings: [
+      ["BBQ-Rinderrippen",
+       "Intensive Röstnoten ergänzen die kräftige Grillkruste."],
+      ["Gegrillte Austern",
+       "Dunkles Malz kontrastiert die salzigen Meeresaromen."],
+      ["Schwarze-Bohnen-Eintopf",
+       "Erdige Bohnen und kräftiges Röstmalz harmonieren miteinander."]
+    ]
+  },
+
+  {
+    beer: "Fruchtbier",
+    aliases: ["Fruit Beer"],
+    pairings: [
+      ["Entenbrust mit Beerensauce",
+       "Passende Fruchtaromen des Biers ergänzen die süßsäuerliche Sauce."],
+      ["Lachs mit Mangosalsa",
+       "Ein fruchtbetontes Bier ergänzt die frische Salsa."],
+      ["Ziegenkäse mit Beeren",
+       "Fruchtige Süße oder Säure bildet einen Kontrast zum würzigen Käse."]
+    ]
+  },
+
+  {
+    beer: "Gose",
+    pairings: [
+      ["Hähnchen mit Zitronen-Koriander-Marinade",
+       "Salzige, säuerliche und würzige Biernoten greifen die Marinade auf."],
+      ["Ceviche mit Koriander",
+       "Die Säure und typische Salznote harmonieren mit dem marinierten Fisch."],
+      ["Wassermelonen-Feta-Salat",
+       "Die salzig-säuerliche Frische ergänzt den Feta und die süße Melone."]
+    ]
+  },
+
+  {
+    beer: "Grodziskie",
+    aliases: ["Grätzer"],
+    pairings: [
+      ["Geräuchertes Hähnchen",
+       "Die typische Eichenrauchnote ergänzt das geräucherte Fleisch."],
+      ["Geräucherte Forelle",
+       "Leichte Raucharomen greifen den Geschmack des Fischs auf."],
+      ["Geräucherter Tofu",
+       "Die Rauchmalznoten verbinden Bier und Tofu."]
+    ]
+  },
+
+  {
+    beer: "Gueuze",
+    aliases: ["Geuze"],
+    pairings: [
+      ["Schweinebauch mit Apfel",
+       "Die lebendige Säure kontrastiert das Fett und ergänzt den Apfel."],
+      ["Austern mit Schalottenvinaigrette",
+       "Komplexe Säure passt zu den salzigen Meeresaromen."],
+      ["Ziegenkäse mit Birne",
+       "Fruchtige und komplexe Gäraromen ergänzen Käse und Birne."]
+    ]
+  },
+
+  {
+    beer: "Hazy IPA",
+    aliases: ["NEIPA", "New England IPA", "IPA"],
+    pairings: [
+      ["Hähnchenburger mit Mangosalsa",
+       "Tropische Hopfenaromen greifen die fruchtige Salsa auf."],
+      ["Garnelen mit Mango und Limette",
+       "Saftige Hopfenaromen ergänzen die tropischen Früchte."],
+      ["Buddha Bowl mit Avocado und Mango",
+       "Der weiche Bierkörper und fruchtige Hopfen passen zur cremigen Avocado."]
+    ]
+  },
+
+  {
+    beer: "Helles",
+    aliases: ["Münchner Helles", "Munich Helles"],
+    pairings: [
+      ["Brathendl mit Kartoffelsalat",
+       "Milde Malzsüße ergänzt die goldbraune Haut."],
+      ["Gebratene Forelle",
+       "Der ausgewogene Charakter lässt die feinen Fischaromen bestehen."],
+      ["Brezel mit Obazda",
+       "Brotige Malznoten harmonieren mit dem Laugengebäck."]
+    ]
+  },
+
+  {
+    beer: "Honey Beer",
+    aliases: ["Honigbier"],
+    pairings: [
+      ["Honig-Senf-Hähnchen",
+       "Honigaromen greifen die süßwürzige Marinade auf."],
+      ["Lachs mit Honigglasur",
+       "Die Honignoten ergänzen die karamellisierte Glasur."],
+      ["Ziegenkäse mit Walnüssen und Honig",
+       "Honigsüße kontrastiert die Käsewürze."]
+    ]
+  },
+
+  {
+    beer: "Imperial Porter",
+    pairings: [
+      ["Geschmorte Rinderbacken",
+       "Intensive Schokoladen- und Röstnoten ergänzen die dunkle Schmorjus."],
+      ["Geräucherter Aal",
+       "Der kräftige Fisch harmoniert mit dem intensiven Malzkörper."],
+      ["Portobello-Steak mit dunkler Sauce",
+       "Erdige Pilzaromen ergänzen das dunkle Malz."]
+    ]
+  },
+
+  {
+    beer: "Imperial Stout",
+    aliases: ["Russian Imperial Stout", "RIS"],
+    pairings: [
+      ["Rindersteak mit Pfefferkruste",
+       "Kräftige Kaffee- und Röstnoten ergänzen die intensive Grillkruste."],
+      ["Geräucherter Aal",
+       "Das kräftige Räucheraroma kann dem intensiven Bier standhalten."],
+      ["Blauschimmelkäse mit dunkler Schokolade",
+       "Röstmalz und Schokoladennoten harmonieren mit der kräftigen Käsewürze."]
+    ]
+  },
+
+  {
+    beer: "India Pale Ale",
+    aliases: ["IPA"],
+    pairings: [
+      ["Gegrillter Burger mit Cheddar",
+       "Hopfenbittere kontrastiert die herzhafte Kombination aus Fleisch und Käse."],
+      ["Fischtacos mit Limette",
+       "Fruchtige Hopfenaromen ergänzen die Zitruswürze."],
+      ["Gegrillter Halloumi mit Kräutern",
+       "Hopfenbittere und Kräuteraromen ergänzen den salzigen Käse."]
+    ]
+  },
+
+  {
+    beer: "International Pale Lager",
+    pairings: [
+      ["Gegrillte Bratwurst",
+       "Der leichte Bierkörper erfrischt zwischen den herzhaften Bissen."],
+      ["Frittierte Garnelen",
+       "Kohlensäure kontrastiert die knusprige Panade."],
+      ["Margherita-Pizza",
+       "Die milde Malzbasis lässt Tomate und Mozzarella im Vordergrund."]
+    ]
+  },
+
+  {
+    beer: "Irish Red Ale",
+    pairings: [
+      ["Irish Stew mit Lamm",
+       "Karamellmalz und leichte Röstnoten ergänzen das Schmorgericht."],
+      ["Gebratener Lachs",
+       "Die malzige Süße passt zu den Röstaromen des Fischs."],
+      ["Kartoffel-Lauch-Auflauf",
+       "Brotige und karamellige Noten ergänzen die gebackene Kruste."]
+    ]
+  },
+
+  {
+    beer: "Italian Pilsner",
+    aliases: ["Italian Pils", "Pils"],
+    pairings: [
+      ["Prosciutto mit Focaccia",
+       "Florale Hopfenaromen und trockener Abgang kontrastieren den salzigen Schinken."],
+      ["Fritto Misto di Mare",
+       "Kohlensäure und Hopfenbittere ergänzen die frittierten Meeresfrüchte."],
+      ["Pizza mit Rucola und Parmesan",
+       "Kräuterartige Hopfennoten passen zum würzigen Rucola."]
+    ]
+  },
+
+  {
+    beer: "Kellerbier",
+    aliases: ["Zwickl", "Zwickelbier"],
+    pairings: [
+      ["Schweinsbraten",
+       "Frische Malzaromen ergänzen die herzhafte Bratenwürze."],
+      ["Steckerlfisch",
+       "Getreidenoten und milde Hopfenbittere passen zum gegrillten Fisch."],
+      ["Brotzeit mit Bergkäse",
+       "Brotige Malzaromen harmonieren mit Bauernbrot und Käse."]
+    ]
+  },
+
+  {
+    beer: "Kölsch",
+    pairings: [
+      ["Rheinischer Sauerbraten",
+       "Der schlanke, frische Charakter bildet einen Kontrast zur süßsäuerlichen Sauce."],
+      ["Gebratener Zander",
+       "Milde Fruchtigkeit und dezente Hopfenwürze passen zu den feinen Fischaromen."],
+      ["Halver Hahn mit Gouda",
+       "Der leichte Bierkörper ergänzt Roggenbrötchen und würzigen Gouda."]
+    ]
+  },
+
+  {
+    beer: "Kriek",
+    aliases: ["Kirschlambic"],
+    pairings: [
+      ["Entenbrust mit Kirschsauce",
+       "Die Kirschfruchtigkeit verbindet Bier und Sauce."],
+      ["Geräucherter Lachs mit Kirschchutney",
+       "Fruchtige Säure kontrastiert den fettreichen Fisch."],
+      ["Ziegenkäse mit Kirschen",
+       "Kirschfruchtigkeit und Säure ergänzen die Käsewürze."]
+    ]
+  },
+
+  {
+    beer: "Lambic",
+    pairings: [
+      ["Schweinebauch mit Apfelkompott",
+       "Komplexe Säure kontrastiert das Fett und ergänzt den Apfel."],
+      ["Muscheln mit Kräutern",
+       "Die säuerlichen Gäraromen passen zum salzigen Muschelsud."],
+      ["Ziegenkäse mit Walnüssen",
+       "Erdige und säuerliche Bieraromen ergänzen Käse und Nüsse."]
+    ]
+  },
+
+  {
+    beer: "Light Lager",
+    pairings: [
+      ["Gegrillte Hähnchenbrust",
+       "Der schlanke Bierkörper passt zum leichten Fleischgericht."],
+      ["Garnelensalat",
+       "Milde Getreidenoten und Kohlensäure ergänzen den frischen Salat."],
+      ["Sommerlicher Gemüsesalat",
+       "Das leichte Bier überdeckt die feinen Gemüsearomen nicht."]
+    ]
+  },
+
+  {
+    beer: "Maibock",
+    aliases: ["Heller Bock", "Helles Bockbier"],
+    pairings: [
+      ["Schweinefilet mit Kräuterkruste",
+       "Kräftiges helles Malz ergänzt die goldbraune Kräuterkruste."],
+      ["Gebratener Lachs mit Spargel",
+       "Malzige Fülle passt zum kräftigen Fisch und milden Gemüse."],
+      ["Spargel mit Sauce Hollandaise",
+       "Malzsüße ergänzt die reichhaltige Sauce."]
+    ]
+  },
+
+  {
+    beer: "Märzen",
+    aliases: ["Oktoberfestbier"],
+    pairings: [
+      ["Schweinsbraten mit Knödeln",
+       "Toastige und brotige Malznoten ergänzen die Bratenkruste."],
+      ["Gegrillte Makrele",
+       "Die malzige Fülle passt zum kräftigen Fischgeschmack."],
+      ["Käsespätzle",
+       "Malzsüße harmoniert mit Käse und Röstzwiebeln."]
+    ]
+  },
+
+  {
+    beer: "Milk Stout",
+    aliases: ["Sweet Stout", "Lactose Stout"],
+    pairings: [
+      ["BBQ-Schweinerippen",
+       "Süßliche Schokoladen- und Röstnoten ergänzen die BBQ-Glasur."],
+      ["Geräucherter Lachs",
+       "Die cremige Malzsüße kontrastiert salzige Raucharomen."],
+      ["Schokoladen-Brownie",
+       "Kakao- und Röstnoten greifen die Schokolade auf."]
+    ]
+  },
+
+  {
+    beer: "New England IPA",
+    aliases: ["NEIPA", "Hazy IPA", "IPA"],
+    pairings: [
+      ["Hähnchen mit Pfirsichsalsa",
+       "Saftige Steinobst- und Tropenfruchtnoten ergänzen die Salsa."],
+      ["Fischtacos mit Mango",
+       "Tropische Hopfenaromen greifen die Mango auf."],
+      ["Avocado-Mango-Salat",
+       "Fruchtige Hopfennoten und weicher Körper passen zur cremigen Avocado."]
+    ]
+  },
+
+  {
+    beer: "Oatmeal Stout",
+    pairings: [
+      ["Geschmortes Rindfleisch",
+       "Samtiger Bierkörper und Röstnoten ergänzen die dunkle Sauce."],
+      ["Austern mit Butter",
+       "Der cremige Körper kontrastiert die salzigen Meeresaromen."],
+      ["Pilzrisotto",
+       "Erdige Pilznoten und cremige Textur harmonieren mit dem Bier."]
+    ]
+  },
+
+  {
+    beer: "Old Ale",
+    pairings: [
+      ["Geschmorte Lammkeule",
+       "Dunkle Frucht- und Malznoten ergänzen die kräftige Schmorwürze."],
+      ["Geräucherter Aal",
+       "Intensive Malzaromen passen zum kräftigen Räucherfisch."],
+      ["Stilton mit Walnüssen",
+       "Malzsüße und Trockenfruchtnoten kontrastieren den würzigen Käse."]
+    ]
+  },
+
+  {
+    beer: "Oud Bruin",
+    aliases: ["Flanders Brown Ale"],
+    pairings: [
+      ["Flämischer Rinderschmortopf",
+       "Süßsäuerliche Malz- und Fruchtaromen ergänzen die Schmorjus."],
+      ["Lachs mit Balsamico-Glasur",
+       "Die fruchtige Säure greift die Balsamico-Glasur auf."],
+      ["Rote-Bete-Risotto mit Ziegenkäse",
+       "Malzsüße und Säure ergänzen die erdige Rote Bete."]
+    ]
+  },
+
+  {
+    beer: "Pastry Stout",
+    pairings: [
+      ["BBQ-Brisket mit süßlicher Glasur",
+       "Ein kräftig geröstetes, süßlich glasiertes Gericht kann dem intensiven Bier standhalten."],
+      ["Geräucherter Aal mit Ahornsirup-Glasur",
+       "Süße und Raucharomen bilden eine Verbindung zu den intensiven Malznoten."],
+      ["Schokoladenkuchen",
+       "Dessertartige Kakao-, Vanille- oder Karamellnoten ergänzen den Kuchen."]
+    ]
+  },
+
+  {
+    beer: "Pils",
+    aliases: ["Pilsner", "German Pils"],
+    pairings: [
+      ["Wiener Schnitzel",
+       "Trockener Abgang, Hopfenbittere und Kohlensäure kontrastieren die Panade."],
+      ["Fish and Chips",
+       "Die ausgeprägte Bittere ergänzt das frittierte Gericht."],
+      ["Gebackener Camembert",
+       "Hopfenbittere bildet einen Kontrast zum cremigen Käse."]
+    ]
+  },
+
+  {
+    beer: "Porter",
+    pairings: [
+      ["Rinderschmorbraten",
+       "Schokoladen- und Röstnoten ergänzen die kräftige Bratensauce."],
+      ["Geräucherte Makrele",
+       "Dunkles Malz harmoniert mit den Raucharomen des Fischs."],
+      ["Pilzburger",
+       "Erdige Pilznoten ergänzen den röstigen Malzcharakter."]
+    ]
+  },
+
+  {
+    beer: "Pumpkin Ale",
+    aliases: ["Kürbisbier"],
+    pairings: [
+      ["Gebratene Ente mit Kürbis",
+       "Kürbis- und Gewürznoten ergänzen das herbstliche Gericht."],
+      ["Lachs mit Kürbispüree",
+       "Malzige und würzige Aromen passen zur süßlichen Kürbisnote."],
+      ["Kürbisrisotto",
+       "Kürbis und passende Gewürzaromen verbinden Bier und Gericht."]
+    ]
+  },
+
+  {
+    beer: "Rauchbier",
+    aliases: ["Smoked Beer"],
+    pairings: [
+      ["Geräucherte Schweinerippen",
+       "Rauchmalz ergänzt die kräftigen Raucharomen des Fleischs."],
+      ["Geräucherte Forelle",
+       "Die Rauchigkeit des Biers greift das Aroma des Fischs auf."],
+      ["Geräucherter Käse mit Bauernbrot",
+       "Rauch- und Getreidenoten verbinden Bier und Brotzeit."]
+    ]
+  },
+
+  {
+    beer: "Red IPA",
+    aliases: ["IPA"],
+    pairings: [
+      ["BBQ-Burger",
+       "Karamellmalz ergänzt die BBQ-Sauce, Hopfenbittere kontrastiert das Fett."],
+      ["Gegrillter Lachs mit Paprika",
+       "Fruchtiger Hopfen und karamelliges Malz passen zur gerösteten Paprika."],
+      ["Gegrillter Halloumi mit Paprika",
+       "Malzsüße und Hopfenaromen ergänzen den salzigen Käse."]
+    ]
+  },
+
+  {
+    beer: "Roggenbier",
+    aliases: ["Rye Beer"],
+    pairings: [
+      ["Schweinebraten mit Kümmel",
+       "Würzige Roggennoten ergänzen die kräftige Bratenwürze."],
+      ["Geräucherte Forelle auf Roggenbrot",
+       "Der Roggencharakter verbindet Bier und Brot."],
+      ["Pilze auf geröstetem Roggenbrot",
+       "Würzige Getreidenoten ergänzen die erdigen Pilzaromen."]
+    ]
+  },
+
+  {
+    beer: "Rye IPA",
+    aliases: ["Roggen IPA", "IPA"],
+    pairings: [
+      ["Pastrami-Sandwich",
+       "Würzige Roggennoten und kräftiger Hopfen ergänzen das gewürzte Fleisch."],
+      ["Gegrillter Thunfisch",
+       "Hopfen und würziger Roggen passen zu den kräftigen Röstaromen."],
+      ["Roggenbrot mit gereiftem Cheddar",
+       "Roggenwürze verbindet Bier und Brot, Bittere kontrastiert den Käse."]
+    ]
+  },
+
+  {
+    beer: "Saison",
+    aliases: ["Farmhouse Ale"],
+    pairings: [
+      ["Kräuterhähnchen",
+       "Pfeffrige und fruchtige Hefenoten ergänzen die Kräuter."],
+      ["Muscheln mit Zitronen-Kräuter-Sud",
+       "Trockener Abgang und würzige Hefearomen passen zum frischen Sud."],
+      ["Ziegenkäse mit gegrilltem Gemüse",
+       "Fruchtige und würzige Gäraromen ergänzen Käse und Gemüse."]
+    ]
+  },
+
+  {
+    beer: "Schwarzbier",
+    pairings: [
+      ["Gegrilltes Schweinekotelett",
+       "Feine Röstnoten ergänzen die Grillkruste, ohne das Fleisch zu überdecken."],
+      ["Geräucherte Forelle",
+       "Milde Röstmalzaromen harmonieren mit der Rauchwürze."],
+      ["Gebratene Pilze mit Kartoffeln",
+       "Röstige Malznoten ergänzen die goldbraunen Kartoffeln."]
+    ]
+  },
+
+  {
+    beer: "Scotch Ale",
+    aliases: ["Wee Heavy"],
+    pairings: [
+      ["Geschmorte Lammkeule",
+       "Kräftige Karamell- und Malznoten ergänzen die intensive Schmorjus."],
+      ["Geräucherter Lachs",
+       "Malzige Süße kontrastiert den salzigen Räucherfisch."],
+      ["Gereifter Cheddar mit Feigen",
+       "Karamell- und Trockenfruchtnoten ergänzen Käse und Feigen."]
+    ]
+  },
+
+  {
+    beer: "Scottish Ale",
+    pairings: [
+      ["Rindfleischeintopf",
+       "Milde Karamellnoten ergänzen die herzhafte Sauce."],
+      ["Gebratener Lachs",
+       "Malzige Süße passt zur goldbraunen Fischkruste."],
+      ["Kartoffel-Pilz-Auflauf",
+       "Brotige Malznoten harmonieren mit den gebackenen Aromen."]
+    ]
+  },
+
+  {
+    beer: "Session IPA",
+    aliases: ["IPA"],
+    pairings: [
+      ["Gegrilltes Hähnchen",
+       "Fruchtiger Hopfen ergänzt die Grillwürze bei leichtem Bierkörper."],
+      ["Garnelen mit Limette",
+       "Zitrushopfen greift die Limettenaromen auf."],
+      ["Gemüse-Wrap mit Avocado",
+       "Hopfenbittere kontrastiert die cremige Avocado."]
+    ]
+  },
+
+  {
+    beer: "Sour Ale",
+    aliases: ["Sauerbier"],
+    pairings: [
+      ["Schweinebauch mit Apfel",
+       "Die Säure des Biers kontrastiert das Fett und ergänzt die Fruchtnote."],
+      ["Ceviche",
+       "Frische Biersäure harmoniert mit der Zitrusmarinade."],
+      ["Ziegenkäse mit Roter Bete",
+       "Säure bildet einen Kontrast zur erdigen Süße des Gemüses."]
+    ]
+  },
+
+  {
+    beer: "Sour IPA",
+    aliases: ["IPA"],
+    pairings: [
+      ["Hähnchen mit Mangosalsa",
+       "Säure und tropische Hopfenaromen ergänzen die fruchtige Salsa."],
+      ["Garnelen mit Limettenmarinade",
+       "Zitrushopfen und Biersäure greifen die Marinade auf."],
+      ["Avocado-Salat mit Grapefruit",
+       "Fruchtige Säure und Hopfenaromen passen zur Grapefruit."]
+    ]
+  },
+
+  {
+    beer: "Stout",
+    pairings: [
+      ["Gegrilltes Rindersteak",
+       "Kaffeeartige Röstnoten ergänzen die dunkle Grillkruste."],
+      ["Austern",
+       "Röstmalz bildet einen Kontrast zu den salzigen Meeresaromen."],
+      ["Pilzragout mit Polenta",
+       "Erdige Pilznoten harmonieren mit dem dunklen Malz."]
+    ]
+  },
+
+  {
+    beer: "Strong Bitter",
+    pairings: [
+      ["Roastbeef mit Zwiebeln",
+       "Kräftiges Malz und würziger Hopfen ergänzen die Röstaromen."],
+      ["Fish and Chips",
+       "Hopfenbittere bildet einen Kontrast zur frittierten Panade."],
+      ["Cheddar-Zwiebel-Pastete",
+       "Malzsüße ergänzt die karamellisierten Zwiebeln."]
+    ]
+  },
+
+  {
+    beer: "Table Beer",
+    pairings: [
+      ["Hähnchensalat mit Kräutern",
+       "Der leichte Bierkörper ergänzt das frische Gericht."],
+      ["Gedünsteter Kabeljau",
+       "Dezente Malz- und Hefearomen lassen den Fisch im Vordergrund."],
+      ["Gemüse-Quiche",
+       "Milde Getreidenoten harmonieren mit dem gebackenen Teig."]
+    ]
+  },
+
+  {
+    beer: "Tropical Stout",
+    pairings: [
+      ["Jerk Chicken",
+       "Fruchtige und süßliche Röstnoten ergänzen die kräftige Gewürzmischung."],
+      ["Gegrillter Lachs mit Ananas",
+       "Fruchtige Malzaromen ergänzen die karamellisierte Ananas."],
+      ["Schwarze Bohnen mit Kokosreis",
+       "Dunkle Malznoten harmonieren mit Bohnen und milder Kokossüße."]
+    ]
+  },
+
+  {
+    beer: "Vienna Lager",
+    aliases: ["Wiener Lager"],
+    pairings: [
+      ["Wiener Schnitzel",
+       "Toastige Malznoten ergänzen die goldbraune Panade."],
+      ["Gebratener Zander",
+       "Brotige Malzaromen passen zur knusprigen Fischhaut."],
+      ["Kartoffelgratin",
+       "Malzsüße harmoniert mit der gebackenen Käsekruste."]
+    ]
+  },
+
+  {
+    beer: "Weizenbier",
+    aliases: ["Weissbier", "Weißbier", "Hefeweizen", "Hefeweißbier"],
+    pairings: [
+      ["Weißwurst mit süßem Senf",
+       "Bananen- und Nelkennoten der Hefe ergänzen die milde Wurstwürze."],
+      ["Forelle mit Zitronenbutter",
+       "Fruchtige Hefearomen und Kohlensäure passen zur Zitronenbutter."],
+      ["Spargel mit Sauce Hollandaise",
+       "Der weiche Weizencharakter und die Kohlensäure ergänzen die cremige Sauce."]
+    ]
+  },
+
+  {
+    beer: "Weizenbock",
+    aliases: ["Weissbierbock", "Weißbierbock"],
+    pairings: [
+      ["Entenbrust mit Pflaumensauce",
+       "Kräftige Malz- und Fruchtnoten ergänzen die süßliche Sauce."],
+      ["Geräucherter Lachs",
+       "Der volle Malzkörper und würzige Hefearomen passen zum Räucherfisch."],
+      ["Gereifter Bergkäse",
+       "Malzsüße und fruchtige Hefearomen kontrastieren den salzigen Käse."]
+    ]
+  },
+
+  {
+    beer: "West Coast IPA",
+    aliases: ["WCIPA", "IPA"],
+    pairings: [
+      ["BBQ-Burger mit Bacon",
+       "Kräftige Bittere kontrastiert das Fett, harzige Hopfennoten ergänzen die Grillwürze."],
+      ["Gegrillter Thunfisch mit Limette",
+       "Zitrusartige Hopfenaromen greifen die Limettenwürze auf."],
+      ["Gegrillter Portobello-Burger",
+       "Harzige Hopfenaromen und Bittere ergänzen den kräftigen Pilzgeschmack."]
+    ]
+  },
+
+  {
+    beer: "Wheat Wine",
+    pairings: [
+      ["Gebratene Entenbrust mit Aprikosen",
+       "Kräftige Getreide- und Fruchtnoten ergänzen die Aprikosen."],
+      ["Gegrillter Hummer mit Butter",
+       "Das intensive Gericht harmoniert mit dem vollen Bierkörper."],
+      ["Gereifter Gouda mit Trockenfrüchten",
+       "Malzige Süße kontrastiert den salzigen Käse."]
+    ]
+  },
+
+  {
+    beer: "White IPA",
+    aliases: ["IPA"],
+    pairings: [
+      ["Hähnchen mit Koriander und Orange",
+       "Zitrushopfen und typische Witbier-Gewürze ergänzen die Marinade."],
+      ["Garnelen mit Limette und Koriander",
+       "Fruchtige Hopfen- und Gewürzaromen greifen die Zutaten auf."],
+      ["Couscous-Salat mit Orange",
+       "Zitrusartige Hopfennoten harmonieren mit der fruchtigen Salatwürze."]
+    ]
+  },
+
+  {
+    beer: "Witbier",
+    aliases: ["Belgian Wit", "Blanche"],
+    pairings: [
+      ["Hähnchen mit Orangen-Koriander-Marinade",
+       "Typische Orangenschalen- und Koriandernoten ergänzen die Marinade."],
+      ["Muscheln mit Zitronensud",
+       "Zitrusfrische und würzige Hefenoten passen zu den Meeresaromen."],
+      ["Couscous mit Feta und Kräutern",
+       "Fruchtige und würzige Bieraromen ergänzen den frischen Salat."]
+    ]
+  },
+
+  {
+    beer: "Zwickelbier",
+    aliases: ["Zwickl", "Kellerbier"],
+    pairings: [
+      ["Gegrillte Bratwurst",
+       "Frische Malz- und Hefenoten ergänzen die herzhafte Würzung."],
+      ["Gebratener Saibling",
+       "Milde Malzaromen und dezente Hopfenbittere passen zum Fisch."],
+      ["Bauernbrot mit Käse und Radieschen",
+       "Getreidenoten harmonieren mit dem Brot, die frische Bierwürze ergänzt die Radieschen."]
     ]
   }
+
 ];
-const bier=document.getElementById('bier'),kategorie=document.getElementById('kategorie'),ergebnis=document.getElementById('ergebnis');
-const namen=['Fleischgerichte','Fisch & Meeresfrüchte','Vegetarische Gerichte'];
-function text(tag,cls,value){const e=document.createElement(tag);e.className=cls;e.textContent=value;return e}
-for(let i=0;i<daten.length;i++){const o=document.createElement('option');o.value=String(i);o.textContent=daten[i].beer;bier.append(o)}
-function anzeigen(){ergebnis.replaceChildren();if(bier.value===''||kategorie.value===''){ergebnis.append(text('div','placeholder','Wähle einen Bierstil und eine Kategorie, um dein perfektes Pairing zu entdecken. ✨'));return}const item=daten[Number(bier.value)],k=Number(kategorie.value),[gericht,match]=item.pairings[k];ergebnis.append(text('div','kicker',item.beer+' · '+namen[k]),text('h2','dish',gericht||'Kein Gericht hinterlegt'),text('p','match',match||'Keine Match-Erklärung hinterlegt'))}
-bier.addEventListener('change',anzeigen);kategorie.addEventListener('change',anzeigen);document.getElementById('reset').addEventListener('click',()=>{bier.value='';kategorie.value='';anzeigen()});
+
+
+/* =========================================
+   ALPHABETISCHE SORTIERUNG
+   ========================================= */
+
+daten.sort((a, b) =>
+  a.beer.localeCompare(b.beer, "de", {
+    sensitivity: "base",
+    numeric: true
+  })
+);
+
+
+/* =========================================
+   ELEMENTE UND VARIABLEN
+   ========================================= */
+
+const bierSuche = document.getElementById("bierSuche");
+const vorschlaege = document.getElementById("vorschlaege");
+const kategorie = document.getElementById("kategorie");
+const ergebnis = document.getElementById("ergebnis");
+const resetButton = document.getElementById("resetButton");
+const themeToggle = document.getElementById("themeToggle");
+const dropdownToggle = document.getElementById("dropdownToggle");
+
+const kategorien = [
+  "Fleischgerichte",
+  "Fisch & Meeresfrüchte",
+  "Vegetarische Gerichte"
+];
+
+let ausgewaehltesBier = null;
+let aktuelleTreffer = [];
+let aktiverIndex = -1;
+
+document.getElementById("subtitle").textContent =
+  `${daten.length} Bierstile · ${daten.length * 3} Food-Pairings`;
+
+
+/* =========================================
+   LIGHT MODE / DARK MODE
+   ========================================= */
+
+function updateTheme() {
+  const dark =
+    document.documentElement.dataset.theme === "dark";
+
+  themeToggle.setAttribute("aria-checked", String(dark));
+
+  themeToggle.title = dark
+    ? "Light Mode aktivieren"
+    : "Dark Mode aktivieren";
+
+  document.querySelector('meta[name="theme-color"]')
+    .setAttribute("content", dark ? "#000000" : "#ffffff");
+}
+
+themeToggle.addEventListener("click", () => {
+  const dark =
+    document.documentElement.dataset.theme === "dark";
+
+  const neuesTheme = dark ? "light" : "dark";
+
+  document.documentElement.dataset.theme = neuesTheme;
+
+  try {
+    localStorage.setItem("onlyscheli-theme", neuesTheme);
+  } catch (e) {}
+
+  updateTheme();
+});
+
+updateTheme();
+
+
+/* =========================================
+   SUCHFUNKTION
+   ========================================= */
+
+function normalisieren(text) {
+  return String(text)
+    .toLowerCase()
+    .replace(/ß/g, "ss")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function suchVarianten(text) {
+  const original = String(text).toLowerCase();
+
+  return [
+    normalisieren(original),
+    normalisieren(
+      original
+        .replace(/ä/g, "ae")
+        .replace(/ö/g, "oe")
+        .replace(/ü/g, "ue")
+    )
+  ];
+}
+
+function bierSuchbegriffe(bier) {
+  return [bier.beer, ...(bier.aliases || [])]
+    .flatMap(suchVarianten);
+}
+
+function suchen(text) {
+  const suche = suchVarianten(text);
+
+  if (!normalisieren(text)) {
+    return [...daten];
+  }
+
+  const anfang = [];
+  const weitere = [];
+
+  daten.forEach(bier => {
+    const begriffe = bierSuchbegriffe(bier);
+
+    const beginntMit = begriffe.some(begriff =>
+      suche.some(s => s && begriff.startsWith(s))
+    );
+
+    const enthaelt = begriffe.some(begriff =>
+      suche.some(s => s && begriff.includes(s))
+    );
+
+    if (beginntMit) {
+      anfang.push(bier);
+    } else if (enthaelt) {
+      weitere.push(bier);
+    }
+  });
+
+  return [...anfang, ...weitere];
+}
+
+
+/* =========================================
+   AUTOCOMPLETE
+   ========================================= */
+
+function vorschlaegeAnzeigen(text = "") {
+  aktuelleTreffer = suchen(text);
+  aktiverIndex = -1;
+
+  vorschlaege.replaceChildren();
+
+  bierSuche.removeAttribute("aria-activedescendant");
+
+  if (aktuelleTreffer.length === 0) {
+    const hinweis = document.createElement("li");
+
+    hinweis.className = "no-results";
+    hinweis.setAttribute("role", "presentation");
+    hinweis.textContent = "Keine passenden Bierstile gefunden.";
+
+    vorschlaege.appendChild(hinweis);
+  } else {
+    aktuelleTreffer.forEach((bier, index) => {
+      const eintrag = document.createElement("li");
+
+      eintrag.className = "suggestion";
+      eintrag.id = `bier-option-${index}`;
+
+      eintrag.setAttribute("role", "option");
+      eintrag.setAttribute("aria-selected", "false");
+
+      eintrag.textContent = bier.beer;
+
+      eintrag.addEventListener("mousedown", event => {
+        event.preventDefault();
+      });
+
+      eintrag.addEventListener("click", () => {
+        bierAuswaehlen(bier);
+      });
+
+      vorschlaege.appendChild(eintrag);
+    });
+  }
+
+  vorschlaege.hidden = false;
+  vorschlaege.scrollTop = 0;
+
+  bierSuche.setAttribute("aria-expanded", "true");
+  dropdownToggle.setAttribute("aria-expanded", "true");
+}
+
+function vorschlaegeSchliessen() {
+  vorschlaege.hidden = true;
+  aktiverIndex = -1;
+
+  bierSuche.setAttribute("aria-expanded", "false");
+  bierSuche.removeAttribute("aria-activedescendant");
+
+  dropdownToggle.setAttribute("aria-expanded", "false");
+}
+
+function bierAuswaehlen(bier) {
+  ausgewaehltesBier = bier;
+  bierSuche.value = bier.beer;
+
+  vorschlaegeSchliessen();
+  anzeigen();
+}
+
+function aktivenEintragMarkieren() {
+  const eintraege =
+    vorschlaege.querySelectorAll(".suggestion");
+
+  eintraege.forEach((eintrag, index) => {
+    const aktiv = index === aktiverIndex;
+
+    eintrag.classList.toggle("active", aktiv);
+
+    eintrag.setAttribute(
+      "aria-selected",
+      String(aktiv)
+    );
+
+    if (aktiv) {
+      bierSuche.setAttribute(
+        "aria-activedescendant",
+        eintrag.id
+      );
+
+      eintrag.scrollIntoView({
+        block: "nearest"
+      });
+    }
+  });
+}
+
+bierSuche.addEventListener("input", () => {
+  ausgewaehltesBier = daten.find(bier =>
+    normalisieren(bier.beer) ===
+    normalisieren(bierSuche.value)
+  ) || null;
+
+  vorschlaegeAnzeigen(bierSuche.value);
+  anzeigen();
+});
+
+bierSuche.addEventListener("focus", () => {
+  vorschlaegeAnzeigen(
+    ausgewaehltesBier ? "" : bierSuche.value
+  );
+});
+
+bierSuche.addEventListener("click", () => {
+  if (vorschlaege.hidden) {
+    vorschlaegeAnzeigen(
+      ausgewaehltesBier ? "" : bierSuche.value
+    );
+  }
+});
+
+dropdownToggle.addEventListener("click", () => {
+  if (!vorschlaege.hidden) {
+    vorschlaegeSchliessen();
+  } else {
+    bierSuche.focus();
+    vorschlaegeAnzeigen("");
+  }
+});
+
+
+/* =========================================
+   TASTATURSTEUERUNG
+   ========================================= */
+
+bierSuche.addEventListener("keydown", event => {
+  if (event.key === "ArrowDown") {
+    event.preventDefault();
+
+    if (vorschlaege.hidden) {
+      vorschlaegeAnzeigen(
+        ausgewaehltesBier ? "" : bierSuche.value
+      );
+    }
+
+    if (aktuelleTreffer.length > 0) {
+      aktiverIndex =
+        (aktiverIndex + 1) % aktuelleTreffer.length;
+
+      aktivenEintragMarkieren();
+    }
+  }
+
+  if (event.key === "ArrowUp") {
+    event.preventDefault();
+
+    if (vorschlaege.hidden) {
+      vorschlaegeAnzeigen(
+        ausgewaehltesBier ? "" : bierSuche.value
+      );
+    }
+
+    if (aktuelleTreffer.length > 0) {
+      aktiverIndex = aktiverIndex <= 0
+        ? aktuelleTreffer.length - 1
+        : aktiverIndex - 1;
+
+      aktivenEintragMarkieren();
+    }
+  }
+
+  if (event.key === "Enter" && !vorschlaege.hidden) {
+    event.preventDefault();
+
+    if (aktiverIndex >= 0) {
+      bierAuswaehlen(aktuelleTreffer[aktiverIndex]);
+    } else if (aktuelleTreffer.length === 1) {
+      bierAuswaehlen(aktuelleTreffer[0]);
+    } else if (ausgewaehltesBier) {
+      vorschlaegeSchliessen();
+    }
+  }
+
+  if (event.key === "Escape") {
+    vorschlaegeSchliessen();
+  }
+
+  if (event.key === "Tab") {
+    vorschlaegeSchliessen();
+  }
+});
+
+document.addEventListener("pointerdown", event => {
+  if (!event.target.closest(".search-wrapper")) {
+    vorschlaegeSchliessen();
+  }
+});
+
+document.querySelector(".search-wrapper")
+  .addEventListener("focusout", event => {
+    if (
+      event.relatedTarget &&
+      !event.currentTarget.contains(event.relatedTarget)
+    ) {
+      vorschlaegeSchliessen();
+    }
+  });
+
+
+/* =========================================
+   FOOD-PAIRING ANZEIGEN
+   ========================================= */
+
+function elementErstellen(tag, klasse, text) {
+  const element = document.createElement(tag);
+
+  element.className = klasse;
+  element.textContent = text;
+
+  return element;
+}
+
+function platzhalter(text) {
+  ergebnis.replaceChildren(
+    elementErstellen("p", "placeholder", text)
+  );
+}
+
+function anzeigen() {
+  if (!ausgewaehltesBier && kategorie.value === "") {
+    platzhalter(
+      "Wähle einen Bierstil und eine Kategorie, " +
+      "um dein passendes Food-Pairing zu entdecken."
+    );
+    return;
+  }
+
+  if (!ausgewaehltesBier) {
+    platzhalter("Bitte wähle einen Bierstil aus.");
+    return;
+  }
+
+  if (kategorie.value === "") {
+    platzhalter("Bitte wähle eine Kategorie aus.");
+    return;
+  }
+
+  const index = Number(kategorie.value);
+
+  const pairing = ausgewaehltesBier.pairings[index];
+
+  if (!pairing) {
+    platzhalter("Für diese Auswahl ist kein Pairing verfügbar.");
+    return;
+  }
+
+  const [gericht, match] = pairing;
+
+  const bierTitel = elementErstellen(
+    "p",
+    "result-beer",
+    ausgewaehltesBier.beer
+  );
+
+  const kategorieTitel = elementErstellen(
+    "p",
+    "result-category",
+    kategorien[index]
+  );
+
+  const gerichtTitel = elementErstellen(
+    "h2",
+    "dish-title",
+    gericht
+  );
+
+  const matchTitel = document.createElement("h3");
+  matchTitel.className = "match-title";
+
+  matchTitel.innerHTML = `
+    <svg viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="m8 12 3 3 5-6"/>
+    </svg>
+    Warum dieses Pairing funktioniert
+  `;
+
+  const matchText = elementErstellen(
+    "p",
+    "match-text",
+    match
+  );
+
+  ergebnis.replaceChildren(
+    bierTitel,
+    kategorieTitel,
+    gerichtTitel,
+    matchTitel,
+    matchText
+  );
+}
+
+kategorie.addEventListener("change", anzeigen);
+
+
+/* =========================================
+   AUSWAHL ZURÜCKSETZEN
+   ========================================= */
+
+resetButton.addEventListener("click", () => {
+  ausgewaehltesBier = null;
+  bierSuche.value = "";
+  kategorie.value = "";
+
+  aktuelleTreffer = [];
+  aktiverIndex = -1;
+
+  vorschlaegeSchliessen();
+  anzeigen();
+});
+
+anzeigen();
 
 </script>
 </body>
-  </html>
+</html>
